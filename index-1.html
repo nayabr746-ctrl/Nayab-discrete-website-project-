@@ -1,0 +1,583 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080914"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><title>DiscreteLab | GE 105 · CASPAM</title><style>
+:root{--bg:#f1f5f8;--ink:#15263b;--muted:#516478;--nav:#11253b;--blue:#176d9a;--teal:#087e78;--line:#d5e0e8;--gold:#ffcf79;--paper:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button,select,input:not([type=range]){border:1px solid #a9bdcc;border-radius:8px;padding:8px 12px;background:white;color:var(--ink)}button{cursor:pointer}button:hover{border-color:var(--teal);background:#e7f5f2}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e39735;outline-offset:2px}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.active{background:#d9f0ed;border-color:var(--teal);color:#095c57;font-weight:700}header{background:var(--nav);color:#fff;padding:14px max(20px,calc((100vw - 1440px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}header small{color:#b4d7e4}header a{color:white;text-decoration:none}header .brand{font-weight:800;letter-spacing:.02em}main{max-width:1440px;margin:auto;padding:24px}.hero{background:linear-gradient(125deg,#10283f,#194b64 62%,#116d73);color:white;border-radius:20px;padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;overflow:hidden}.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.04;margin:14px 0 18px;letter-spacing:-.045em}.hero p{color:#d0e4ee;max-width:640px}.kicker{font-size:12px;letter-spacing:.15em;font-weight:800;text-transform:uppercase;color:var(--teal)}.hero .kicker{color:#8fe5d9}.hero canvas{width:100%;height:240px;background:transparent;display:block}.hero .pill{display:inline-block;border:1px solid #8cbac7;border-radius:30px;padding:5px 12px;font-size:13px;color:#e2f3f7;margin:4px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 26px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.stat b{display:block;font-size:27px;color:var(--teal)}.stat small,.muted{color:var(--muted)}.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}aside{position:sticky;top:12px;background:white;border:1px solid var(--line);border-radius:15px;padding:14px}aside h3{margin:4px 5px 12px}aside button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;border:0;background:transparent;padding:10px 8px;font-size:14px}aside button span{color:var(--teal);font:700 12px monospace;min-width:23px}aside button.active{background:#e2f1ef}.lesson{min-width:0}h2{font-size:30px;line-height:1.17;margin:7px 0 12px;letter-spacing:-.025em}h3{margin:0 0 10px;font-size:18px}p{margin:8px 0 14px}.lesson-head{padding:23px;margin-bottom:14px}.lesson-head .formula{font:600 19px/1.5 ui-monospace,Consolas,monospace;background:#edf5f9;padding:14px;border-left:4px solid var(--blue);border-radius:5px;overflow-wrap:anywhere}.concepts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.concepts div{background:#f6f8fa;border-radius:9px;padding:12px}.concepts b{display:block;color:var(--blue);font-size:13px;text-transform:uppercase;letter-spacing:.06em}.lab{padding:0;overflow:hidden}.labhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px;border-bottom:1px solid var(--line)}.labhead h3{margin:0}.labbody{padding:18px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}.control{display:flex;flex-direction:column;gap:5px;min-width:115px;max-width:100%}.control label{font-size:12px;font-weight:700;color:var(--muted)}input[type=range]{accent-color:var(--teal);width:150px}input[type=text]{max-width:100%;width:220px}.visual{border:1px solid #d3e0e7;background:#f7fafc;border-radius:12px;overflow:hidden;min-height:100px}canvas.scene{width:100%;height:340px;display:block;touch-action:pan-y}canvas.spatial{touch-action:none;cursor:grab}.result{padding:12px 15px;background:#eef5f7;border-radius:10px;margin-top:12px;overflow-wrap:anywhere}.result strong{color:var(--teal)}.tablewrap{overflow:auto;max-height:360px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}th,td{border-bottom:1px solid #dbe5eb;padding:9px}th{background:#e5edf3;position:sticky;top:0}td.yes{background:#e3f3e8;color:#176a42;font-weight:700}td.no{background:#fbe6e5;color:#9c2e35;font-weight:700}.matrix button{min-width:36px;padding:6px}.matrix button.active{background:#087e78;color:white}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.whatif{border-top:4px solid #dd9d3c}.quiz{border-top:4px solid var(--teal)}.quiz button{display:block;width:100%;margin:6px 0;text-align:left}.feedback{min-height:28px;font-weight:650}.lesson-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 24px}.overview{margin:20px 0}.overview details{background:white;border:1px solid var(--line);padding:14px 18px;border-radius:12px;margin:10px 0}.overview summary{font-weight:700;cursor:pointer}.clo{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.clo div{padding:14px;background:#f2f6f9;border-radius:8px}.progress{height:7px;border-radius:6px;background:#dbe5e9;overflow:hidden}.progress i{display:block;height:100%;background:var(--teal)}footer{color:var(--muted);text-align:center;padding:28px;font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-width:40px}.small{font-size:13px}.actionrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.viewlabel{font-size:12px;color:var(--muted)}@media(max-width:850px){.hero{grid-template-columns:1fr;padding:24px}.hero canvas{height:180px}.workspace{grid-template-columns:1fr}aside{position:static}#nav{display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}main{padding:12px}.clo{grid-template-columns:1fr}}@media(max-width:480px){.concepts{grid-template-columns:1fr}#nav{grid-template-columns:1fr 1fr}aside button{font-size:12px}.labbody{padding:10px}canvas.scene{height:300px}.hero h1{font-size:38px}.control{min-width:90px}input[type=range]{width:130px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+aside{max-height:calc(100vh - 24px);overflow:auto}.plan{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:16px;gap:14px}.plan svg{width:100%;max-height:350px}.slot{border-left:5px solid;padding:5px 12px;background:white;margin:5px 0}.plan h3{margin-top:12px}.study{margin:14px 0}.study summary,summary{cursor:pointer;font-weight:700;color:#126565}.study h3{margin-top:14px}.hero{background:radial-gradient(circle at 78% 44%,#185769,transparent 43%),#102840}.hero canvas{background:radial-gradient(#8fd9dc34 1px,transparent 1px) center/20px 20px}.hero .primary{background:#94edcf;color:#103342;font-weight:700}#lesson{scroll-margin-top:12px}#nav button:last-child{border-top:1px solid #baded9;font-weight:700}select{max-width:100%}.visual{overflow:auto}header a{text-decoration:underline;text-underline-offset:4px}button:disabled{opacity:.5}.lesson-head,.panel{overflow-wrap:anywhere}@media(max-width:850px){aside{max-height:none}.hero canvas{height:155px}}@media(max-width:620px){.plan{grid-template-columns:1fr}.hero .pill{display:none}.hero button{margin-bottom:6px}.lesson-head{padding:15px}.matrix td{padding:3px}} 
+:root{--bg:#f4f6fb;--ink:#17213d;--line:#dce2ef;--teal:#364ed7;--blue:#314bb5;--muted:#52617e}
+body{font:15px/1.55 Inter,"Segoe UI",system-ui,sans-serif}header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);padding:12px max(4%,calc((100vw - 1360px)/2));gap:8px}
+button{border-color:#cbd4e6;font-weight:550;transition:background .18s,transform .18s}button:hover,button.active,aside button.active{background:#ebefff;color:#293fb4;border-color:#8596e4}button.primary:hover{background:#2536a2;color:white}button.brand{display:flex;align-items:center;font-size:21px;border:0;padding:0;letter-spacing:-.9px;background:transparent}button.brand svg{margin-right:9px}.brand span{color:var(--teal)}.actions,#tour{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions button{font-size:14px}.actions button:not(.primary){border-color:transparent}
+main{max-width:1408px;padding:24px}.banner{display:grid;grid-template-columns:1.3fr 1fr;background:radial-gradient(ellipse at 81% 80%,#2848bb,transparent 52%),linear-gradient(110deg,#101934,#152867);color:white;border-radius:22px;overflow:hidden;align-items:center}.banner>div:first-child{padding:36px 0 36px clamp(20px,4vw,64px)}.banner h1{font-size:clamp(37px,4.65vw,68px);line-height:1.07;letter-spacing:-.055em;margin:16px 0}.banner .kicker{color:#9aefda;font-size:11px}.banner p{color:#d4ddfa;font-size:17px;max-width:490px;margin:16px 0 24px}.banner button{background:#a0f5d9;border:none;padding:11px 16px}.banner .ghost,.banner #spin{color:white;background:transparent;border:1px solid #ffffff55;margin-left:8px}.object{position:relative;background:radial-gradient(#97c2ff42 1px,transparent 1px) center/22px 22px;align-self:stretch;min-height:300px}.object canvas{position:absolute;width:100%;height:87%;touch-action:none;cursor:grab}.caption{position:absolute;bottom:12px;text-align:center;width:100%;color:#deefff;font:11px monospace;letter-spacing:1px}.banner #spin{padding:5px 8px}
+.sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:8px}.sectiontitle h2{margin:26px 0 16px;font-size:24px}.sectiontitle small{color:var(--muted)}#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:26px}
+#cards button{border:1px solid var(--line);border-radius:15px;text-align:left;padding:18px;position:relative;box-shadow:0 4px 12px #1e378205}#cards button:hover{transform:translateY(-3px);box-shadow:0 8px 18px #1e378211}#cards i{display:flex;width:45px;height:42px;align-items:center;justify-content:center;border-radius:12px;font:700 21px ui-monospace,monospace;margin-bottom:14px}#cards b,#cards small{display:block}#cards small{color:var(--muted);margin-top:4px;font-weight:400}#cards em{position:absolute;right:15px;top:14px;font:20px system-ui;color:#76849f}
+aside{top:86px;max-height:calc(100vh - 102px);scrollbar-width:thin}aside .progress{margin:5px 0 14px}#filter{width:100%;margin-bottom:10px}#nav button{font-size:13px}#lesson,#course{scroll-margin-top:88px}
+.panel,.lab,.lesson-head,aside{box-shadow:0 5px 20px #1e378204}.lesson-head .formula,.result{background:#f0f4ff}.lesson-head .formula{color:#243d91}.result strong{color:#165d5b}.study summary,summary{color:#273da2}.control:has(textarea){width:100%}textarea{padding:12px;resize:vertical;border:1px solid #a9bdcc;border-radius:9px;color:var(--ink);font:15px/1.5 monospace}.hint,.lane{padding:12px 18px;margin:0}.lane{overflow:auto}.columns{display:flex;align-items:end;gap:5px;height:140px;min-width:450px;border-bottom:1px solid #cad3e6}.columns span{flex:1;position:relative;transition:height .18s;border-radius:4px 4px 0 0}.columns b{position:absolute;top:-20px;text-align:center;width:100%;font-size:12px}.proofbox{padding:16px;background:#f3f6ff;border-radius:12px}.proofbox button{margin:3px}.steptext{font-size:18px;min-height:70px;margin:12px 0}.reveal{animation:arrive .38s ease-out}@keyframes arrive{from{opacity:.2;transform:translateY(9px)}}[hidden]{display:none!important}
+body.stage :is(header,aside,#course,footer,.lower,.lesson-foot,.concepts,.lesson-head p,.formula){display:none}body.stage .workspace{display:block;max-width:1240px;margin:auto}body.stage main{padding:12px 20px 110px}body.stage .lesson-head{padding:8px 18px}body.stage h2{margin:4px 0}body.stage #tour{position:fixed;bottom:0;left:0;right:0;background:#101934;color:white;justify-content:center;z-index:11;padding:10px}body.stage #tour button{font-size:14px}body.stage .labbody{font-size:17px}
+@media(max-width:1000px){#cards{grid-template-columns:repeat(3,1fr)}.banner .ghost{margin:6px 0}.banner>div:first-child{padding:25px}}
+@media(max-width:850px){aside{max-height:none}#nav{max-height:190px;overflow:auto}header{position:static}#lesson,#course{scroll-margin-top:8px}main{padding:12px}.banner{grid-template-columns:1fr}.object{min-height:210px}.banner>div:first-child{padding:24px 24px 0}.banner p{font-size:15px}.actions{gap:4px}.actions button{padding:6px 8px;font-size:12px}}
+@media(max-width:580px){#cards{grid-template-columns:1fr 1fr;gap:8px}#cards button{padding:12px;font-size:14px}#cards button:last-child{grid-column:span 2}.sectiontitle small{font-size:11px}.banner button{font-size:13px;padding:9px}.banner h1{font-size:37px}.banner .kicker{font-size:9px}.sectiontitle h2{font-size:20px}.control{min-width:0}#tour button{padding:5px}#tour{gap:4px}body.stage main{padding:6px 6px 135px}.plan{padding:10px}.actions button{padding:5px}.labbody{padding:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.theory{margin-top:12px}body.stage .theory{display:none}#network{display:block;max-height:450px}.labhead,.labbody{padding:14px}.lesson-head{padding:18px}.labhead h3{font-size:17px}.lesson-head .formula{font-size:17px;padding:10px}.lane{padding:13px}.columns{height:122px}</style>
+<style id="aether-theme">
+:root{--bg:#080914;--ink:#f5f4ff;--muted:#a3a5bd;--nav:#0b0d19;--blue:#9b7bff;--teal:#62e7f5;--line:rgba(185,183,255,.16);--paper:#101222}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 78% 12%,rgba(91,67,177,.12),transparent 34%),radial-gradient(ellipse at 12% 62%,rgba(30,129,153,.08),transparent 30%),#080914;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:30;background:rgba(8,9,20,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:12px max(4%,calc((100vw - 1360px)/2))}
+header .brand{font:700 21px "Space Grotesk",sans-serif;letter-spacing:-.8px;background:transparent;border:0;color:#fff}
+header .brand span{color:#9b7bff}
+header .actions button{background:transparent;color:#c7c5dc;border:1px solid transparent;border-radius:30px}
+header .actions button:hover{color:#fff;background:#17162b;border-color:#6555a6}
+header .actions button.primary{background:linear-gradient(110deg,#8666f5,#6751cf);color:white;border:0}
+main{max-width:1408px;padding:26px}
+.banner{background:radial-gradient(ellipse at 81% 80%,#2848bb88,transparent 52%),linear-gradient(110deg,#101326,#152867);border:1px solid #8d7be633;border-radius:22px;box-shadow:0 24px 80px #0005}
+.banner>div:first-child{padding:40px 0 40px clamp(20px,4vw,64px)}
+.banner h1,.topics-hero h1{font:600 clamp(40px,5.2vw,70px)/1.06 "Space Grotesk",sans-serif;letter-spacing:-.055em}
+.banner h1{color:#fff}
+.banner p,.topics-hero p{color:#c0c1d7;line-height:1.9}
+.kicker{color:#a995ff;letter-spacing:.19em}
+.banner .kicker{color:#9aefda}
+.banner button,.button.primary{background:linear-gradient(110deg,#8666f5,#6751cf);color:white;border:0;border-radius:5px;padding:12px 18px;box-shadow:0 8px 30px #7659e633}
+.banner .ghost{background:transparent;border:1px solid #ffffff55;color:white}
+.object{background:radial-gradient(#97c2ff25 1px,transparent 1px) center/22px 22px}
+.sectiontitle h2,.topics-heading h2{font:600 29px "Space Grotesk",sans-serif;color:#fff}
+#cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+#cards button,.topic-card{background:linear-gradient(145deg,#15172b,#0d0f1c 75%);border:1px solid var(--line);border-radius:12px;color:#f5f4ff;box-shadow:0 8px 28px #0003;transition:transform .25s,border-color .25s,box-shadow .25s}
+#cards button:hover,.topic-card:hover{transform:translateY(-5px);border-color:#9b7bff99;background:linear-gradient(145deg,#1a1a35,#101426);box-shadow:0 16px 36px #0006}
+#cards small,.topic-card small{color:#a3a5bd}
+#cards em{color:#b6a5ff}
+#cards i{border-radius:12px}
+.panel,.lab,aside,.stat,.lesson-head{background:linear-gradient(145deg,#121426,#0d0f1c);border:1px solid var(--line);border-radius:13px;color:#f5f4ff;box-shadow:0 8px 28px #0003}
+aside{top:88px}
+aside button{color:#c4c3d8;border-radius:8px}
+aside button span{color:#9b7bff}
+aside button.active{background:#211c3c;color:#fff;border-color:#8067e7}
+#filter, input:not([type=range]),select,textarea{background:#0b0d1a;color:#f5f4ff;border:1px solid #393650;border-radius:8px}
+#filter::placeholder{color:#777991}
+h2,h3{color:#f5f4ff}
+.muted,.stat small,.viewlabel,.small{color:#a3a5bd}
+.lesson-head .formula,.result,.proofbox,.concepts div,.clo div,.hint{background:#17182d;color:#dcd9f4;border:1px solid #292844;border-radius:9px}
+.lesson-head .formula{border-left:3px solid #9b7bff;color:#d9d0ff}
+.concepts b{color:#73dce9}
+.result strong{color:#73e5d8}
+button{color:#eee;font-weight:600;border:1px solid #45415f;background:#141629;border-radius:8px;transition:.2s}
+button:hover{background:#24203f;border-color:#9b7bff;color:white}
+button.primary{background:linear-gradient(110deg,#8666f5,#6751cf);border:0;color:white}
+button:disabled{opacity:.45}
+.labhead{border-color:var(--line)}
+.visual{background:#0b0e1c;border:1px solid #34324d;border-radius:12px}
+table{color:#e8e7f5}
+th{background:#22213a;color:#e6e1ff}
+td{border-color:#34324d}
+td.yes{background:#12382f;color:#8ef0c5}
+td.no{background:#421d31;color:#ffb0c1}
+.study summary,summary{color:#b6a5ff}
+.progress{background:#27253b}
+.progress i{background:linear-gradient(90deg,#8d6cff,#62e7f5)}
+footer{color:#85869f}
+/* Improve contrast on the Viva demonstration & verification section */
+.overview details{background:linear-gradient(145deg,#15172b,#0d0f1c);border:1px solid #514775;color:#f0efff}
+.overview details summary{color:#d6caff;font-weight:700}
+.overview details p{color:#e4e3f3}
+.overview details p b{color:#ffffff}
+.overview details button{color:#fff}
+#tour{background:#101222;color:#fff;border-top:1px solid var(--line)}
+#tour button{background:#191a30;color:#fff;border-color:#514775}
+#topicsPage{min-height:75vh}
+.topics-hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,62px);border:1px solid #8d7be633;border-radius:22px;background:radial-gradient(ellipse at 82% 55%,#3c2b8066,transparent 48%),linear-gradient(115deg,#101326,#101d3b 75%,#0b1726)}
+.topics-hero:after{content:"DS";position:absolute;right:5%;bottom:-45px;font:700 clamp(120px,22vw,260px)/1 "Space Grotesk";letter-spacing:-.1em;color:#ffffff08;pointer-events:none}
+.topics-hero h1{max-width:750px;margin:20px 0}
+.topics-hero h1 span{background:linear-gradient(100deg,#c6b7ff,#8f7aff 48%,#67ddec);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topics-hero p{max-width:650px;font-size:15px}
+.topic-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.topic-meta span{border:1px solid #8272bd55;border-radius:30px;padding:8px 13px;color:#d8d3f2;font-size:11px}
+.topics-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:38px 0 18px}
+.topics-heading h2{margin:8px 0 0}
+.outline-btn{background:transparent;border:1px solid #655a91;color:#d9d2ff;border-radius:30px}
+.topic-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:35px}
+.topic-card{min-height:190px;padding:18px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden}
+.topic-number{font:11px "Space Grotesk";letter-spacing:.15em;color:#9b7bff}
+.topic-card-arrow{position:absolute;right:17px;top:14px;font-size:18px;color:#72dce9}
+.topic-card b{font:600 17px "Space Grotesk";margin:22px 0 8px;color:#fff}
+.topic-card small{font-size:12px;line-height:1.6}
+.topic-open{margin-top:auto;padding-top:15px;color:#9f91d7;font-size:9px;letter-spacing:.17em}
+.lesson-actions{display:flex;gap:8px;flex-wrap:wrap}
+.page-enter{animation:pageReveal 3s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageReveal{0%{opacity:0;transform:translateY(26px) scale(.99);filter:blur(5px)}22%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+body.stage{background:#080914}
+body.stage .lesson-head,body.stage .lab,body.stage .study{background:#101222;border-color:var(--line)}
+@media(max-width:1000px){.topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){main{padding:12px}.banner{grid-template-columns:1fr}.banner>div:first-child{padding:26px}.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{position:sticky}.topics-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:580px){#cards{grid-template-columns:1fr 1fr}.topic-grid{grid-template-columns:1fr 1fr;gap:8px}.topic-card{min-height:175px;padding:13px}.topic-card b{font-size:15px;margin-top:18px}.topics-hero{padding:24px}.topics-hero h1{font-size:40px}.topic-meta span{font-size:9px}.lesson-actions button{font-size:11px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.page-enter{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+</head><body><header><button class="brand" onclick="home()"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#354ee2"/><path d="M10 26L19 9L30 25L10 26L19 31L30 25" fill="none" stroke="#fff" stroke-width="2"/><g fill="#bbffea"><circle cx="10" cy="26" r="3"/><circle cx="19" cy="9" r="3"/><circle cx="30" cy="25" r="3"/></g></svg>Discrete<span>Lab</span></button><div class="actions"><button onclick="home()">Dashboard</button><button onclick="showTopics()">Course topics</button><button onclick="guide()">Guide & tests</button><button id="download" title="Download current lab report" hidden onclick="report()">↓ Report</button><button class="primary" id="present" onclick="present()">▷ Present</button></div></header>
+<main><section id="dashboard">
+<div class="banner"><div><div class="kicker">CASPAM &nbsp; / &nbsp; GE 105 &nbsp; / &nbsp; BS AI • SEMESTER I</div><h1>Discrete Structures</h1><p>Build a network, put an algorithm to the test, or find the fewest time slots for your exams.</p><button onclick="openTopic(17)">Plan an exam schedule ↗</button> <button class="ghost" onclick="openTopic(19)">Explore 3D</button></div><div class="object"><canvas id="heroCanvas" aria-label="Draggable icosahedron"></canvas><div class="caption">ICOSAHEDRON &nbsp; / &nbsp; 20 FACES <button id="spin">Rotate</button></div></div></div>
+<div class="sectiontitle"><h2>Interactive studios</h2><small>Choose an experiment</small></div><div id="cards"></div>
+</section>
+<section id="topicsPage" hidden>
+  <div class="topics-hero">
+    <div class="kicker">GE 105 / CASPAM / BS AI · SEMESTER I</div>
+    <h1>Explore the <span>course topics.</span></h1>
+    <p>Choose any topic to open its complete notes, interactive lab, worked example, proof and checkpoint.</p>
+    <div class="topic-meta"><span>20+ learning areas</span><span>Interactive workbenches</span><span>Progress tracking</span></div>
+  </div>
+  <div class="topics-heading"><div><div class="kicker">COURSE CONTENT</div><h2>All topics</h2></div><button class="outline-btn" onclick="home()">← Back to dashboard</button></div>
+  <div id="topicCards" class="topic-grid"></div>
+</section>
+<section class="workspace" id="workspace" hidden><aside><div class="sectiontitle"><h3>All labs</h3><small id="progressText"></small></div><div class="progress"><i id="progressBar"></i></div><input placeholder="Search labs…" id="filter" aria-label="Search labs" oninput="filterLabs()"><div id="nav"></div></aside><article class="lesson" id="lesson"></article></section>
+<div id="tour" hidden><button onclick="move(-1)">← Back</button><b id="count"></b><button onclick="move(1)">Next →</button><button onclick="full()">Fullscreen</button><button onclick="report()">↓ Report</button><button onclick="present()">Exit</button></div>
+<section id="course" class="overview"><div class="kicker">Curriculum reference</div><h2>Course guide</h2><div class="panel"><p>GE 105 · CASPAM website competition. Use the examples to predict an outcome, then alter one input and explain the change.</p><div class="clo"><div><b>CLO 1 · Knowledge</b><p>Understand sets, permutations, relations, graphs and trees.</p></div><div><b>CLO 2 · Reasoning</b><p>Use formal proofs and rigorous logical reasoning.</p></div><div><b>CLO 3 · Applications</b><p>Apply discrete structures to verification, databases, AI and cryptography.</p></div><div><b>CLO 4 · Analysis</b><p>Differentiate structures and analyze their role in algorithms.</p></div></div></div><details open><summary>Viva demonstration &amp; verification</summary><p>Present starts a seven-part demonstration. Use the arrow keys or Back and Next. Return to Dashboard to browse. Changing labs resets the current experiment. Download a report before leaving to keep your results. Open the HTML report in a browser and print to PDF if needed. Campus planner reports omit student codes.</p><p>Open the exam scheduler and restore the greedy trap. Explain why alphabetical first-fit uses three slots. Show the two groups in the minimum schedule. Add A–C to create triangle A,C,F. Each pair now conflicts, so three slots are necessary. Increase the budget to three to show feasibility.</p><p><b>How do you verify the minimum?</b> Backtracking assigns labeled slots one exam at a time. The independent test instead builds all partitions by placing each exam in an existing group or starting a new one. Every grouping occurs once because groups are ordered by first appearance. The smallest partition without an internal conflict gives the minimum.</p><p><b>What does testing establish?</b> Six exams give 15 possible pairs and 2¹⁵ conflict patterns. We can test the entire finite input space here. The proof in the lab explains why the algorithm works for any finite nonempty graph.</p><button class="primary" onclick="this.disabled=true;$('testlog').textContent='Checking all conflict graphs…';setTimeout(()=>{verify();this.disabled=false},50)">Run verification</button><p id="testlog" role="status">Checks include all six-exam conflict graphs in the original scheduler and every five-exam graph with one through five rooms in Campus planner. The planner check independently tries subsets for the first slot and reuses the minimum for the remaining exams.</p><p><b>Other viva checks</b> · Show why affirming the consequent fails at p = F, q = T. Explain why gcd(84,30) rules out an inverse. Compare greedy and optimal change for 6 using 1, 3 and 4. Try a one-node tree and explain its height.</p></details><details><summary>Suggested references</summary><p>Kenneth H. Rosen, <i>Discrete Mathematics and Its Applications</i>, 7th ed.; Susanna S. Epp, <i>Discrete Mathematics with Applications</i>, 4th ed.; Richard Johnsonbaugh, <i>Discrete Mathematics</i>, 7th ed.; Kolman, Busby &amp; Ross, <i>Discrete Mathematical Structures</i>, 4th ed.; Ralph P. Grimaldi, <i>Discrete and Combinatorial Mathematics</i>; Winifred Grassman, <i>Logic and Discrete Mathematics</i>.</p></details><details><summary>Digital artifact challenge</summary><p>Build an original application: a rule-based access checker, relational data explorer, modular arithmetic visualizer, algorithm comparison tool, network connectivity analyzer or conflict-free timetable generator. Define the mathematical model, input and output, justify the algorithm, test edge cases, visualize results and explain practical value. Use only synthetic or permissioned data.</p></details><details><summary>How to use and limits</summary><p>Choose a topic, read the model, predict an outcome, change the controls, compare the result with your prediction and answer the checkpoint. Drag spatial scenes or use the rotate buttons. Use play, pause and step where available. 3D scenes are perspective projections of actual 3D coordinates; they do not require WebGL. Finite simulations illustrate concepts and do not replace general proofs. Progress is saved in this browser when local storage is available. No server, accounts, API keys or internet are needed.</p><button onclick="clearProgress()">Clear local completion progress</button></details></section></main><footer>Discrete Structures • Interactive educational supplement • No personal student records included</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), seq=n=>Array.from({length:n},(_,i)=>i), sum=a=>a.reduce((s,x)=>s+x,0), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const topics=[
+['Logic & reasoning','Translate a statement into symbols, evaluate its truth and compare logical forms.','p → q ≡ ¬p ∨ q','A proposition is a statement with a definite truth value. Connectives build compound propositions.','Use logic gates, rule-based AI, and formal specifications.','A conditional is false exactly when its antecedent is true and consequent false. Its contrapositive is equivalent; its converse generally is not.','Compare implication with its converse. Can a true implication have a false converse? Find the row.','Which statement is always equivalent to p → q?',['q → p','¬q → ¬p','¬p → ¬q'],1,'The contrapositive has identical truth values.','1,2,3'],
+['Predicates & quantifiers','Evaluate a predicate over a finite universe and test universal and existential claims.','∀x P(x) ; ∃x P(x) ; ¬∀x P(x) ≡ ∃x ¬P(x)','A predicate depends on an object; quantifiers specify how many objects satisfy it.','Use quantifiers in database queries and knowledge representation.','One counterexample disproves a universal claim. One witness proves an existential claim.','Increase the universe or change the threshold. When does a universal statement become false?','What negates ∀x P(x)?',['∀x ¬P(x)','∃x ¬P(x)','∃x P(x)'],1,'Not every object satisfies P means at least one object fails P.','2,3'],
+['Inference & proofs','Test inference rules using truth tables and explore induction through a finite example.','p, p → q ⊢ q ; [P(1) ∧ ∀k≥1 (P(k) → P(k+1))] ⇒ ∀n≥1 P(n)','A valid argument cannot have all true premises and a false conclusion. Direct proof, contrapositive, contradiction and induction establish claims.','Use inference in expert systems and correctness proofs.','Induction needs a base case and a general implication, not simply many checked examples. To prove Σ i = n(n+1)/2, add k+1 to k(k+1)/2.','Switch from modus ponens to affirming the consequent. Find a countermodel; then extend the triangular sum.','Which rule is invalid in general?',['Modus ponens','Modus tollens','Affirming the consequent'],2,'q and p → q do not guarantee p.','2,3'],
+['Sets & Venn diagrams','Construct finite sets and inspect union, intersection, difference, complement and power sets.','|A ∪ B| = |A| + |B| − |A ∩ B| ; |𝒫(A)| = 2^|A|','Sets collect distinct objects; a power set contains all subsets. Equality requires mutual inclusion.','Use sets for queries, permissions and feature selection.','A finite set with n elements has 2ⁿ subsets. Each new element doubles the subset count.','Toggle elements, then compare A∪B with A∩B. What happens to the power set when A grows by one?','If |A| = 4, how many subsets exist?',['8','16','24'],1,'Each of the four elements has two membership choices.','1,2,3'],
+['Relations & partial orders','Edit a binary relation and inspect reflexivity, symmetry, antisymmetry and transitivity.','R ⊆ A × A ; aRb ⇔ (a,b) ∈ R','Reflexivity requires xRx for every x. Symmetry reverses each pair. Antisymmetry allows reverse pairs only for equal elements. Transitivity requires xRz whenever xRy and yRz. Equivalence requires reflexive, symmetric and transitive; partial order requires reflexive, antisymmetric and transitive.','Use relations in databases, dependency systems and classification.','Equivalence classes partition the universe. A Hasse diagram removes loops and transitive edges from a finite partial order.','Start with divisibility and add a reverse edge. Which properties change?','Which property belongs to partial orders but not necessarily equivalence relations?',['Reflexivity','Transitivity','Antisymmetry'],2,'Partial orders must be antisymmetric.','1,3,4'],
+['Functions & mappings','Build mappings between two finite sets; distinguish injection, surjection and bijection.','f : A → B ; each x ∈ A has exactly one image','Domain is the input set, codomain the declared target, and range the actual images. Composition applies functions successively.','Use mappings for feature encoding, hashing and transformations.','A bijection is both injective and surjective; only then does a two-sided inverse function exist. Floor and ceiling round down and up.','Change the codomain size, then try to construct a bijection with unequal set sizes.','A function is surjective when…',['all inputs differ','every codomain element has a preimage','every input has two images'],1,'The range equals the codomain.','1,3,4'],
+['Sequences & recurrences','Generate arithmetic, geometric and Fibonacci sequences; explore cumulative sums.','F₀=0, F₁=1, Fₙ=Fₙ₋₁+Fₙ₋₂','A sequence is an ordered list; a recurrence defines terms using earlier values. A series sums terms.','Use recurrences for recursive programs, growth and dynamic programming.','Arithmetic: aₙ=a₀+nd. Geometric: aₙ=a₀rⁿ. Fibonacci requires two starting values.','Set the geometric ratio to 1, then 2. Compare the cumulative sum and growth.','Which data are needed for the Fibonacci recurrence?',['Only n','Two initial values','No initial values'],1,'A second-order recurrence needs two initial values.','1,2,3'],
+['Number theory','Run the Euclidean algorithm, explore residues and compare modular arithmetic.','a = bq+r, 0 ≤ r < b · gcd(a,b)=gcd(b,r) · a ≡ b (mod m) ⇔ m divides (a−b)','Divisibility, primes, gcd and modular congruence describe integers.','Use modular arithmetic in cryptography, checksums and cyclic data.','The Euclidean algorithm terminates as the nonnegative remainder decreases. A modular inverse exists exactly when gcd(a,m)=1.','Change the two integers from coprime to non-coprime. Observe the gcd and inverse availability.','When does a have an inverse modulo m?',['gcd(a,m)=1','a is even','m divides a'],0,'Bézout’s identity gives an inverse precisely when the gcd is 1.','2,3'],
+['Counting & combinatorics','Compare ordered selections, unordered selections and binary choices.','P(n,r)=n!/(n−r)! ; C(n,r)=n!/[r!(n−r)!]','Sum and product rules count disjoint alternatives and successive choices with fixed choice counts; permutations distinguish order, combinations do not.','Use counting in probability, search spaces, passwords and feature subsets.','If no category repeats, each holds at most one object, so the number of objects cannot exceed the number of categories. This proves the pigeonhole principle.','Compare P(n,r) and C(n,r) as r increases. Rotate the cube of three binary choices.','How many ways to choose 2 from 5 without order?',['10','20','25'],0,'C(5,2)=5×4/2=10.','1,2,3'],
+['Algorithms & growth','Compare growth rates and discover a greedy algorithm counterexample.','For eventually nonnegative f,g, f ∈ O(g) if f(n) ≤ Cg(n) for some C > 0 and all n ≥ n₀. Reverse the inequality for Ω. Both bounds give Θ.','An algorithm is a finite sequence of precise instructions. Asymptotic notation describes growth for sufficiently large input.','Use complexity analysis to compare computing resources; greedy choices can be fast but need optimality proofs.','Big-O is not necessarily a tight bound. Greedy coin change works for some denominations but not all.','Compare coin sets {1,5,10,25} and {1,3,4} at amount 6. Then increase n on the complexity chart.','Which denotes both upper and lower asymptotic bounds?',['O','Ω','Θ'],2,'Theta gives a tight asymptotic order.','2,3,4'],
+['Searching algorithms','Animate linear and binary search with stepwise comparisons.','Linear worst case Θ(n) ; binary worst case Θ(log n)','Linear search scans items. Binary search repeatedly halves a sorted search interval.','Use searching for lookups in lists, indexes and information systems.','Binary search requires sorted data. Its logarithmic comparison count assumes constant-time indexed access.','Search for an absent value; compare the two algorithms on the same sorted list.','What is essential for standard binary search?',['Sorted input','Even length','No duplicates'],0,'Binary search discards a half based on sorted order.','3,4'],
+['Sorting algorithms','Animate bubble sort and insertion sort; inspect comparisons and swaps.','Bubble and insertion: worst-case Θ(n²)','Bubble sort exchanges adjacent inverted elements. Insertion sort inserts each item in a sorted prefix.','Use sorting for ranking, preprocessing and database operations.','An already sorted input needs only linear comparisons in optimized bubble and standard insertion sort; reverse order is quadratic.','Try sorted, reversed and mixed arrays. Compare work on the same list.','What does bubble sort compare?',['Adjacent elements','Only first and last','Random pairs'],0,'Adjacent inversions are swapped.','3,4'],
+['Graph models & coloring','Construct undirected graphs; examine degree, connectivity, traversals, Euler and Hamilton properties and coloring.','G=(V,E) ; Σ deg(v)=2|E| ; |E(Kₙ)|=n(n−1)/2','A simple graph has no loops or parallel edges. Walks, paths and cycles describe connectivity.','Use graphs for AI search, logistics, conflict scheduling and social networks.','Euler trails use every edge once; Hamilton paths visit every vertex once. Proper coloring assigns different colors to adjacent vertices. Greedy coloring is not necessarily minimum.','Switch from a path to a cycle or complete graph. Add/remove an edge and inspect Euler conditions, exact Hamilton results and greedy colors.','A simple graph with 15 vertices all degree 5 is…',['possible','impossible','necessarily complete'],1,'The sum of degrees would be 75, which cannot equal twice the edge count.','1,2,3,4'],
+['Trees & traversals','Explore rooted binary trees in 2D and 3D; animate preorder, inorder, postorder and level order.','A finite tree with n vertices has n−1 edges.','A tree is connected and acyclic. A rooted tree defines parents, children, leaves and levels.','Use trees for decision models, search, parsing and hierarchical data.','In a binary search tree all left keys precede the root and all right keys follow it. Recursively applying this rule gives sorted inorder output. This lab uses level numbering instead.','Change the tree size and traversal. Observe the visit order and edge count; compare flat and spatial views.','A tree with 15 vertices has how many edges?',['14','15','28'],0,'Every finite tree has exactly n−1 edges.','1,3,4']
+];
+const notes=[
+['Let p mean “submitted” and q mean “graded”. For p=false and q=true, p → q is true while q → p is false. This single row refutes equivalence with the converse.','Both p → q and ¬q → ¬p fail precisely when p is true and q is false. They agree on every valuation, which proves equivalence.'],
+['For x ∈ {1,…,8}, take P(x) to mean 4 divides x. The witnesses are 4 and 8. Since 1 fails, ∃x P(x) holds and ∀x P(x) fails.','If not every object satisfies P, some object fails P. Conversely, such an object rules out universal truth. Thus ¬∀x P(x) and ∃x ¬P(x) imply each other.'],
+['At n = 5 the rows contain 1 + 2 + 3 + 4 + 5 = 15 dots. Row 6 adds six, giving 21 = 6 × 7 / 2.','Prove Sₙ = 1 + … + n = n(n+1)/2 for positive integers. Base case S₁ = 1. Assume Sₖ = k(k+1)/2 for arbitrary k ≥ 1. Then Sₖ₊₁ = k(k+1)/2 + (k+1) = (k+1)(k+2)/2. Induction proves the claim.'],
+['With A = {1,2,3,4} and B = {3,4,5,6}, the common elements are 3 and 4. The union has 4 + 4 − 2 = 6 elements.','Adding cardinalities counts each shared element twice and every other union element once. Subtract the intersection once. For subsets, each element independently has two choices, included or excluded. Each choice string specifies one unique subset, giving 2ⁿ.'],
+['In the directed chain 1 → 2 → 3, transitivity requires 1 → 3. Its absence disproves transitivity. For divisibility, 1 divides 2 and 2 divides 4, so 1 divides 4.','For an equivalence relation each x belongs to its own class by reflexivity. If classes share z, symmetry and transitivity relate their representatives through z. Every member of either class then belongs to the other by transitivity. Thus distinct classes are disjoint and cover the set.'],
+['Map three inputs to targets 1, 1, 2 in a two-element codomain. Both targets are hit, so the map is onto. Two inputs collide at 1, so it is not one-to-one.','A two-sided inverse recovers each input, ruling out collisions, and supplies a preimage of every target. Conversely, a bijection gives exactly one preimage per target. Choosing that preimage defines its inverse.'],
+['Start at 1 with ratio 2. Four terms are 1, 2, 4, 8. Their sum is 15. With ratio 1 the same four terms sum to 4.','For n ≥ 1 terms let S = a + ar + … + arⁿ⁻¹. Subtraction cancels intermediate terms, giving S − rS = a − arⁿ. Divide by 1 − r if r ≠ 1. For r = 1 add n copies of a.'],
+['84 = 2×30 + 24, 30 = 1×24 + 6 and 24 = 4×6. The last nonzero remainder is 6. No inverse exists for 84 modulo 30.','If a = bq + r, every common divisor of a,b divides r = a − bq, and every common divisor of b,r divides a. Remainders strictly decrease until zero. Back-substitution expresses the gcd as ax + by. If it is 1 then x is an inverse modulo b. Conversely ax ≡ 1 implies every common divisor divides 1.'],
+['Choose a captain and deputy from five students. There are 5 × 4 = 20 ordered pairs. A two-person committee ignores roles, giving 20 / 2! = 10.','Without replacement there are n, n−1, …, n−r+1 choices in succession. Each unordered selection occurs in exactly r! orders. Dividing the product by r! counts each subset once, including the empty selection when r = 0.'],
+['For coins 1, 3, 4 and total 6, greedy takes 4 + 1 + 1. Two threes suffice and no coin equals 6. Hence two is optimal.','Let D(0)=0. For a positive total t, try each coin d ≤ t and minimize 1 + D(t−d). Removing the last coin from an optimal solution must leave an optimal smaller solution, since replacing it by a shorter one would improve the original. Every candidate is feasible because coin 1 exists. Induction on t proves correctness.'],
+['Find 8 in [2,5,8,12,16]. Binary search first checks index 2 and succeeds. Linear search checks 2, 5 and 8 in order.','In sorted order, if the middle value is too small, every value to its left is too small as well. The reverse holds for a value too large. Thus the remaining interval keeps any possible match and at most halves each time. It empties or succeeds in O(log n) comparisons. A missing large key takes ⌊log₂ n⌋+1 probes with the lower midpoint. Sorting cost is excluded.'],
+['For [3,2,1], the first bubble pass gives [2,3,1] then [2,1,3]. The next pass yields [1,2,3]. Three adjacent swaps remove three inversions.','Each bubble pass carries the largest remaining item to the end. Insertion moves the next item left until the prefix is sorted again. Both preserve all items. A reversed list of n distinct keys has n(n−1)/2 inverted pairs. Each adjacent inverted swap removes exactly one. Both algorithms use at most that many comparisons, so worst-case work is Θ(n²).'],
+['A triangle has three edges and degrees 2,2,2. Two colors fail because the third vertex touches both others. Three distinct colors work.','Each edge contributes one degree at each endpoint. Counting endpoints gives Σ deg(v)=2|E|. In Kₙ each of n vertices has degree n−1, so |E|=n(n−1)/2. For an Euler circuit all visits pair arrivals with departures. Conversely in a connected non-isolated part with even degrees, following unused edges can only stop at the start. Splice in closed walks at vertices with unused edges until none remain. For two odd vertices add a temporary edge between them, then cut the circuit at that edge.'],
+['For seven nodes numbered by level, inorder visits 4,2,5 then root 1 then 6,3,7. There are six edges. The labels do not satisfy binary search tree order.','Root a nonempty finite tree. Each non-root vertex has a unique path to the root by connectivity and absence of cycles. Its first edge goes to its parent. Every edge is a parent edge, since another edge would create a cycle. This bijection counts n−1 edges.'],
+['In the default graph A and B can share slot 1. Then C and D each see slot 1 and take slot 2. E and F each see both slots and take slot 3. Instead group A,C,E together and B,D,F together. Every conflict crosses groups. At least one edge exists, so two slots are necessary and sufficient.','For a fixed k, assign exams in alphabetical order. At each step try every slot except those already occupied by a conflicting exam. Every rejected prefix contains a conflict that no later choice can repair. Every valid timetable follows one surviving branch, and every complete branch is valid. Trying k = 1 through 6 in order therefore finds the minimum. Six distinct slots always suffice. For n exams a fixed k has at most kⁿ full assignments, so the demo limits the search to six exams.']
+];
+topics.push(['Exam scheduler','How many time slots do six exams really need? Compare greedy coloring with an exhaustive search.','χ(G) = min { k ≥ 1 | ∃ c : V → {1,…,k}, ∀ uv ∈ E, c(u) ≠ c(v) }','Each vertex is an exam. An edge means at least one student takes both exams. A color represents a time slot.','Plan simultaneous exams using synthetic enrolment conflicts. Assume equal durations, enough rooms and no other constraints.','A valid coloring gives an upper bound. To prove a minimum, rule out every smaller number of slots.','Start with two available slots. Add A–C. Which three exams now form a triangle? Remove the conflict and compare again.','Why can a triangle never use just two slots?',['Three exams always need three slots','All three pairs conflict','Greedy always finds the minimum'],1,'Each exam must differ from both others.','1,2,3,4']);
+const ids='ABCDEF', pairs=seq(6).flatMap(i=>seq(i).map(j=>ids[j]+ids[i])), presets=['AD AF BC BE CF DE','AB BC AC','',pairs.join(' ')];
+function schedule(edges){
+ const allowed=(a,s)=>a.every((t,j)=>t!==s||!edges.has(ids[j]+ids[a.length]));
+ let greedy=[],tries=[],a=[];
+ for(let i=0;i<6;i++)greedy.push(seq(6).find(s=>allowed(greedy,s)));
+ function visit(k){
+  if(a.length===6)return true;
+  for(let s=0;s<k;s++){
+   tries[k-1]++;
+   if(!allowed(a,s))continue;
+   a.push(s);
+   if(visit(k))return true;
+   a.pop();
+  }
+  return false;
+ }
+ for(let k=1;k<=6;k++){tries.push(0);if(visit(k))break}
+ return {greedy,a,tries};
+}
+const labs=[];
+labs[14]=()=>{
+ let edges;
+ select('case','Conflict pattern',['Greedy trap','Triangle','No conflicts','All pairs'],reset);
+ range('slots','Available slots',1,6,2,draw);
+ btn('Restore pattern',reset);
+ function reset(){edges=new Set(presets[v('case')].split(' ').filter(Boolean));draw()}
+ function draw(){
+ const {greedy,a,tries}=schedule(edges), k=tries.length, g=Math.max(...greedy)+1;
+ const palette=['#146e68','#3457ad','#a34327','#79479c','#845b08','#3e5266'];
+ const coord=i=>[160+113*Math.sin(i*Math.PI/3),146-113*Math.cos(i*Math.PI/3)];
+ const rows=b=>seq(Math.max(...b)+1).map(s=>'<div class="slot" style="border-color:'+palette[s]+'">Slot '+(s+1)+'  ·  <b>'+seq(6).filter(i=>b[i]===s).map(i=>ids[i]).join('  ')+'</b></div>').join('');
+ vis(`<div class="plan"><svg viewBox="0 0 320 292" role="img" aria-label="Conflict graph colored by optimal slot">${[...edges].map(e=>'<path d="M'+coord(ids.indexOf(e[0]))+' L'+coord(ids.indexOf(e[1]))+'" stroke="#8da7bb" stroke-width="2.5"/>').join('')}${seq(6).map(i=>'<g transform="translate('+coord(i)+')"><circle r="22" fill="'+palette[a[i]]+'"/><text text-anchor="middle" y="6" fill="white" font-weight="700">'+ids[i]+'</text></g>').join('')}</svg><div><h3>Minimum · ${k}</h3>${rows(a)}<h3>Greedy A–F · ${g}</h3>${rows(greedy)}</div></div><div style="padding:16px"><b>Edit conflicts · ${edges.size} selected</b><p class="small">A Programming · B Calculus · C English · D Physics · E Logic · F Statistics. Select a pair to add or remove a shared student conflict.</p><div class="chips">${pairs.map(e=>'<button aria-pressed="'+edges.has(e)+'" class="'+(edges.has(e)?'active':'')+'">'+e+'</button>').join('')}</div></div>`);
+ $('visual').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{let e=pairs[i];if(edges.has(e))edges.delete(e);else edges.add(e);draw();$('visual').querySelectorAll('button')[i].focus({preventScroll:true})});
+ out(`<strong>${k<=v('slots')?'Feasible within '+v('slots')+' slots':'Infeasible. Add '+(k-v('slots'))+' more slot(s)'}</strong> · Greedy ${g} · Minimum ${k} · Difference ${g-k}. <br>${tries.map((t,i)=>'k = '+(i+1)+' → '+t+' slot attempts, '+(i===k-1?'solution found':'exhausted')).join('<br>')}`);
+ }
+ reset()
+};
+// Independent oracle: partition the remaining exams into independent sets.
+function verify(){
+ let count=0;
+ function check(ok,msg){if(!ok)throw Error(msg);count++}
+ try{
+ check(rows2.every(([p,q])=>imp(p,q)===imp(!q,!p)),'Contrapositive');
+ check(!imp(true,false)&&imp(false,false)&&imp(false,true)&&imp(true,true),'Implication');
+ check(parseArray('0, 100,0').join()==='0,100,0','Boundary input');
+ for(let t of ['','2,,4','-1','101','1.5',Array(21).fill(1).join()])check(!parseArray(t),'Rejected input '+t);
+ const partitions=[];
+ function partition(groups,i){
+  if(i===6){
+   let forbidden=0;
+   pairs.forEach((p,j)=>{if(groups.some(group=>group.includes(p[0])&&group.includes(p[1])))forbidden|=1<<j});
+   partitions.push([groups.length,forbidden]);return
+  }
+  for(let j=0;j<=groups.length;j++){let copy=groups.slice();copy[j]=(copy[j]||'')+ids[i];partition(copy,i+1)}
+ }
+ partition([],0);partitions.sort((a,b)=>a[0]-b[0]);
+ check(partitions.length===203,'Partition count');
+ for(let mask=0;mask<32768;mask++){
+  let edges=new Set(pairs.filter((_,j)=>mask&(1<<j))),{a,greedy}=schedule(edges);
+  let best=partitions.find(p=>!(mask&p[1]))[0];
+  check(new Set(a).size===best,'Minimum at '+mask);
+  for(let b of [a,greedy])check(b.length===6&&[...edges].every(e=>b[ids.indexOf(e[0])]!==b[ids.indexOf(e[1])]),'Conflict at '+mask)
+ }
+ for(let [i,counts] of [[0,'12,30,20'],[1,'8,12,6'],[2,'6,12,8'],[3,'4,6,4']]){
+ let m=solid(i);check([m.nodes.length,m.edges.length,m.faces.length].join()===counts,'Solid '+i)
+ }
+ for(let [p,q] of rows2){
+ check(compileExpr('!(p & q) <-> (!p | !q)').f({p,q}),'De Morgan');
+ check(compileExpr('p -> q -> p').f({p,q}),'Associativity')
+ }
+ check(!route(3,new Set(['0-1']),0,2).path.length,'Unreachable');
+ check(route(3,new Set(['0-1','1-2']),0,2).path.length===3,'Shortest path');
+ for(let code=0;code<243;code++){
+ let a=seq(5).map(j=>Math.floor(code/3**j)%3),inv=sum(a.map((x,i)=>a.slice(i+1).filter(y=>y<x).length));
+ for(let insert of [true,false]){
+ let f=raceTrace(a,insert).at(-1);
+ check(f.a.join()===a.slice().sort((a,b)=>a-b).join()&&f.swaps===inv,'Sort '+code)
+ }}
+ // Independent subset DP over five exams, with all room limits.
+ for(let mask=0;mask<1024;mask++){
+ let codes=seq(5).map(()=>[]),bans=[];
+ pairs.slice(0,10).forEach((pair,j)=>{if(mask&(1<<j)){
+ let a=ids.indexOf(pair[0]),b=ids.indexOf(pair[1]);codes[a].push(j);codes[b].push(j);bans.push((1<<a)|(1<<b))
+ }});
+ let roster=codes.map((a,i)=>ids[i]+': '+a.join(' ')).join('\n');
+ for(let R=1;R<=5;R++){
+ let dp=[0];for(let set=1;set<32;set++){
+ dp[set]=6;
+ for(let group=set;group;group=(group-1)&set){
+ if(group.toString(2).replaceAll('0','').length<=R&&!bans.some(b=>(group&b)===b))dp[set]=Math.min(dp[set],1+dp[set^group])
+ }}
+ let {groups}=planCourses(roster,R);
+ check(groups.length===dp[31]&&groups.flat().sort().join()==='0,1,2,3,4'&&groups.every(g=>g.length<=R&&!bans.some(b=>(sum(g.map(x=>1<<x))&b)===b)),'Planner '+mask+' rooms '+R)
+ }}
+ $('testlog').textContent='Passed '+count.toLocaleString()+' checks. Both schedules respect every edge on all 32,768 six-vertex graphs. Every minimum agrees with independent partition enumeration. Also checked 5,120 room-constrained planner cases, both sorts on 243 lists, four solids, BFS examples, logic and input handling.'
+ }catch(e){$('testlog').textContent='Failed after '+count+' checks. '+e.message}
+}
+
+function extend(title,goal,math,def,use,insight,challenge,q,opts,correct,reason,example,proof){
+ topics.push([title,goal,math,def,use,insight,challenge,q,opts,correct,reason,'1,2,3,4']);
+ notes.push([example,proof])
+}
+extend('Formula studio','Write propositions and test whether two formulas agree.','¬ > ∧ > ⊕ > ∨ > → > ↔','A valuation assigns true or false to each variable. Operators are listed in descending precedence. Implication groups to the right. Other binary operators group to the left.','Check whether simplifying a decision rule changes its output.','Each variable doubles the row count. A single disagreement is a counterexample.','Replace ¬p ∨ ¬q with ¬p ∧ ¬q. Find the first row that changes.','How many rows do four variables require?',['8','16','32'],1,'Each of the four variables has two choices.','For p true and q false, ¬(p ∧ q) is true. So is ¬p ∨ ¬q.','A conjunction is false exactly when at least one input is false. Negating the conjunction therefore means at least one negated input is true. This is exactly ¬p ∨ ¬q, proving De Morgan’s law for every valuation.')
+extend('Graph editor','Build an undirected network and find a shortest path.','d(s,t) = min { length(P) | P joins s to t }','Each edge costs one hop. An unreachable destination has infinite distance.','Model links between campus buildings and examine how a closure changes a route.','Breadth-first search uses a first-in, first-out queue. Vertices enter the queue once.','Remove the highlighted edges one at a time. Can you isolate the destination?','Which structure preserves BFS discovery order?',['Stack','Queue','Priority by name'],1,'A queue processes the earliest discovery first.','In the initial graph, A reaches B and C in one hop. D and E require two hops. F first appears at distance three.','The source has distance zero. Suppose all vertices at distance d are discovered before processing that layer. Their unexplored neighbors have paths of length d+1 and cannot be closer, since earlier layers were processed. Every vertex at distance d+1 has a predecessor in layer d. The queue processes the complete layer before advancing. Induction proves shortest distances.')
+extend('Campus planner','Schedule your courses using shared enrolments and room capacity.','min k subject to c(u) ≠ c(v) on conflicts and |c⁻¹(s)| ≤ R','Each line is one exam. A shared student code creates a conflict. Each simultaneous exam occupies one interchangeable room.','Test a proposed university timetable using anonymous enrolment codes.','Assume equal exam durations, identical available rooms and no instructor or seating constraints. Up to ten exams are supported.','Set rooms to one, then three. Add the same student code to every exam. Compare the minimum.','With seven exams and three rooms, what is the capacity lower bound?',['2','3','7'],1,'Two slots hold only six exams.','Five conflict-free exams in two rooms need at least three slots. Placing two exams, two exams and one exam in successive slots attains the bound.','Each slot holds at most R exams, so kR ≥ n. Search from ⌈n/R⌉ upward. Reject only conflicts and full rooms. Empty slots are interchangeable, so trying one new slot covers all ways to open a slot up to renaming. Every feasible grouping has a surviving branch. The first successful k is minimal.')
+extend('Algorithm race','Run bubble sort and insertion sort on identical data.','Inversion = (i,j) with i < j and aᵢ > aⱼ','A tick represents one adjacent key comparison per unfinished algorithm, including a swap when needed.','Compare work on nearly sorted data before choosing a sorting method.','Comparison counts measure algorithmic work. Browser timing and processor speed are excluded.','Move the smallest element from first to last. Which algorithm now uses fewer comparisons?','What does one adjacent inverted swap remove?',['One inversion','Every inversion','Two inversions'],0,'Only the relative order of the swapped pair changes.','For [3,1,2], bubble compares 3 with 1, then 3 with 2 and finally 1 with 2. Insertion compares 3 with 1, then 3 with 2 and finally 1 with 2. Both use three comparisons and two swaps.','An adjacent inverted swap changes the relative order of exactly that pair and reduces the inversion count by one. Bubble passes fix successive maxima. Insertion grows a sorted prefix. Both end with zero inversions and therefore perform exactly the initial inversion count in swaps.')
+extend('Polyhedron studio','Rotate a solid and compare its vertices, edges and faces.','V − E + F = 2','For a convex polyhedron, V counts vertices, E counts edges and F counts faces.','Check the topology of a closed convex mesh before rendering.','Imagine removing one face and flattening the remaining surface. The unbounded region represents the removed face.','Switch from a cube to an icosahedron. Which counts change and which expression stays fixed?','A cube has 8 vertices and 12 edges. How many faces?',['4','6','8'],1,'8 − 12 + 6 = 2.','An icosahedron has 12 vertices and 20 triangular faces. Each edge belongs to two faces. Thus E = 3×20 / 2 = 30 and 12 − 30 + 20 = 2.','Project the convex boundary from an interior point onto a sphere. Remove a point inside one face and flatten to the plane, counting the outer region. Delete an edge on a cycle. Connectivity remains, and the two adjacent regions merge, reducing E and F by one each. Repeat until a tree remains. Its V−1 edges and single region give V−(V−1)+1 = 2. Each deletion preserved the expression, proving the formula.')
+
+let current=0, done=new Set(), cleanup=()=>{}, heroSpin=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{done=new Set(JSON.parse(localStorage.getItem('ds-progress-v1')||'[]'))}catch{};
+function progress(){ $('progressText').textContent=done.size+' / '+topics.length;$('progressBar').style.width=100*done.size/topics.length+'%';try{localStorage.setItem('ds-progress-v1',JSON.stringify([...done]))}catch{};document.querySelectorAll('#nav button').forEach((b,i)=>b.querySelector('span').textContent=done.has(i)?'✓':String(i+1).padStart(2,'0')); }
+function clearProgress(){done.clear();progress();openTopic(current,false)}
+$('nav').innerHTML=topics.map((t,i)=>`<button onclick="openTopic(${i})"><span>${String(i+1).padStart(2,'0')}</span>${t[0]}</button>`).join('');
+function openTopic(i,scroll=true){
+ clearTimeout(pageTimer);$('dashboard').hidden=true;$('topicsPage').hidden=true;$('workspace').hidden=false;if(stopHero){stopHero();stopHero=null}if(scroll){window.scrollTo(0,0)}
+ $('download').hidden=false;$('count').textContent=(tour.indexOf(i)+1)+' / '+tour.length;
+ cleanup();cleanup=()=>{};current=i;let t=topics[i];document.querySelectorAll('#nav button').forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-current',j===i?'true':'false')});$('lesson').innerHTML=`<section class="panel lesson-head"><div class="kicker">Topic ${String(i+1).padStart(2,'0')} / ${topics.length} · CLO ${t[11]}</div><h2>${t[0]}</h2><p>${t[1]}</p><div class="formula">${t[2]}</div><details ${i<15?"open":""} class="theory"><summary>Definitions &amp; applications</summary><div class="concepts"><div><b>What</b>${t[3]}</div><div><b>Why / where</b>${t[4]}</div><div style="grid-column:1/-1"><b>How / when · deeper insight</b>${t[5]}</div></div></details></section><section class="panel lab"><div class="labhead"><div><div class="kicker">Live experiment</div><h3>${t[0]} workbench</h3></div><div class="viewlabel lesson-actions"><button onclick="showTopics()">← All topics</button><button onclick="report()">↓ Save experiment</button></div></div><div class="labbody"><div class="controls" id="controls"></div><div id="visual" class="visual"></div><div id="result" class="result" aria-live="polite"></div></div></section><details class="panel study" open><summary>Worked example &amp; proof</summary><h3>Worked example</h3><p>${notes[i][0]}</p><h3>Why it works</h3><div class="proofbox"><div class="kicker" id="stepnum"></div><div class="steptext" id="stepbody" aria-live="polite"></div><div class="progress"><i id="stepbar"></i></div><br><button id="prevProof">← Back</button><button id="autoProof" class="primary">▶ Play proof</button><button id="nextProof">Next step →</button></div><details><summary>Read full proof</summary><p>${notes[i][1]}</p></details></details><div class="lower"><section class="panel whatif"><div class="kicker">Predict → test → explain</div><h3>What-if challenge</h3><p>${t[6]}</p><p class="small muted">Record your prediction, change a parameter, then explain why the outcome changed.</p></section><section class="panel quiz"><div class="kicker">Check understanding</div><h3>${t[7]}</h3>${t[8].map((a,j)=>`<button onclick="answer(${j})">${a}</button>`).join('')}<div id="feedback" class="feedback" aria-live="polite"></div></section></div><div class="lesson-foot"><button onclick="openTopic(${Math.max(0,i-1)})" ${i===0?'disabled':''}>← Previous</button><button class="primary" onclick="done.add(current);progress();this.textContent='✓ Completed'">${done.has(i)?'✓ Completed':'Mark topic complete'}</button><button onclick="openTopic(${Math.min(topics.length-1,i+1)})" ${i===topics.length-1?'disabled':''}>Next →</button></div>`;labs[i]();proof(i);progress();animatePage($('workspace'));if(innerWidth>850){let nav=document.querySelector('aside'),active=nav.querySelector('.active');nav.scrollTop=active.offsetTop-nav.clientHeight/2}if(scroll&&innerWidth<=850&&!presenting)$('lesson').scrollIntoView()}
+function answer(j){let t=topics[current],f=$('feedback');f.style.color=j===t[9]?'#176a42':'#9c2e35';f.textContent=j===t[9]?'Correct. '+t[10]:'Not quite. Try again.'}
+// Topic structure: title, objective, formula, what, why, insight, challenge, question, options, correct, explanation, CLO.
+function control(id,label,html){$('controls').insertAdjacentHTML('beforeend',`<div class="control"><label for="${id}">${label}</label>${html}</div>`)}
+function select(id,label,opts,fn){control(id,label,`<select id="${id}">${opts.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')}</select>`);$(id).onchange=fn;return $(id)}
+function range(id,label,min,max,val,fn){control(id,`${label} <b id="${id}v">${val}</b>`,`<input type="range" id="${id}" min="${min}" max="${max}" value="${val}">`);$(id).oninput=()=>{$(id+'v').textContent=$(id).value;fn()};return $(id)}
+function textinput(id,label,val,fn){control(id,label,`<input type="text" id="${id}" value="${esc(val)}">`);$(id).oninput=fn;return $(id)}
+const v=id=>+$(id).value;function btn(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('controls').append(b);return b}
+function out(html){$('result').innerHTML=html}function vis(html){$('visual').innerHTML=html}function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>typeof x==='boolean'?`<td class="${x?'yes':'no'}">${x?'T':'F'}</td>`:`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function canvas(){vis('<canvas id="scene" class="scene" aria-label="Interactive mathematical visualization"></canvas>');return $('scene')}
+function ctx(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.max(1,r.width),h=Math.max(1,r.height);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}let g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return {g,w,h}}
+function line(g,x,y,X,Y,color='#7896aa',width=2){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+function label(g,s,x,y,color='#15263b',size=13,align='center'){g.fillStyle=color;g.font=`600 ${size}px system-ui`;g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y)}
+function dot(g,x,y,r,color,stroke){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function chart(c,series,log=false){let {g,w,h}=ctx(c),m={l:53,r:18,t:24,b:40},vals=series.flatMap(s=>s.data),transform=x=>log?Math.log10(Math.max(1,x)):x,low=Math.min(0,...vals.map(transform)),high=Math.max(1,...vals.map(transform)),n=Math.max(...series.map(s=>s.data.length)),X=i=>m.l+i*(w-m.l-m.r)/Math.max(1,n-1),Y=a=>h-m.b-(transform(a)-low)*(h-m.t-m.b)/(high-low);for(let i=0;i<=4;i++){let k=low+(high-low)*i/4,y=h-m.b-(h-m.t-m.b)*i/4;line(g,m.l,y,w-m.r,y,'#d9e5ec',1);label(g,log?(10**k).toPrecision(2):Number(k.toFixed(1)),m.l-6,y,'#516478',11,'right')}series.forEach(s=>{s.data.forEach((a,i)=>{if(i)line(g,X(i-1),Y(s.data[i-1]),X(i),Y(a),s.color,2.5);if(n<=30)dot(g,X(i),Y(a),3,s.color)})});label(g,'index / input size',w/2,h-12,'#516478',12);}
+function animate(draw,delay=550){let timer=null;const pause=()=>{if(timer!==null)clearInterval(timer);timer=null};btn('▶ Play',()=>{pause();timer=setInterval(()=>{if(draw()===false)pause()},delay)});btn('Ⅱ Pause',pause);btn('Step →',()=>{pause();draw()});let prev=cleanup;cleanup=()=>{pause();prev()};return pause}
+function spatial(c,model,initial3d=true){let three=initial3d,spin=false,angle=.65,tilt=.45,raf=0,drag=null;let toggle=btn(three?'Switch to 2D':'Switch to 3D',()=>{three=!three;c.classList.toggle('spatial',three);toggle.textContent=three?'Switch to 2D':'Switch to 3D';draw()});btn('Rotate ↻',()=>{three=true;c.classList.add('spatial');toggle.textContent='Switch to 2D';angle+=.45;draw()});let sb=btn('Auto-rotate',()=>{spin=!spin;sb.textContent=spin?'Stop rotation':'Auto-rotate';if(spin){three=true;c.classList.add('spatial');toggle.textContent='Switch to 2D';tick()}else cancelAnimationFrame(raf)});function tick(){if(!spin)return;angle+=.012;draw();raf=requestAnimationFrame(tick)}function draw(){if(!c.isConnected)return;renderSpace(c,model(),three,angle,tilt);c.classList.toggle('spatial',three)}c.onpointerdown=e=>{if(!three)return;drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!drag)return;angle+=(e.clientX-drag[0])*.012;tilt=Math.max(-1.5,Math.min(1.5,tilt+(e.clientY-drag[1])*.012));drag=[e.clientX,e.clientY];draw()};c.onpointerup=c.onpointercancel=()=>drag=null;let ro=new ResizeObserver(draw);ro.observe(c);let prev=cleanup;cleanup=()=>{spin=false;cancelAnimationFrame(raf);ro.disconnect();prev()};draw();return draw}
+function renderSpace(c,m,three,a,t,dark=false){let {g,w,h}=ctx(c),sc=Math.min(w,h)*.33;let points=m.nodes.map((p,i)=>{let [x,y,z]=p,xx=x,yy=y,zz=z||0;if(three){xx=x*Math.cos(a)+zz*Math.sin(a);let z1=-x*Math.sin(a)+zz*Math.cos(a);yy=y*Math.cos(t)-z1*Math.sin(t);zz=y*Math.sin(t)+z1*Math.cos(t)}else if(m.flat){[xx,yy]=m.flat[i];zz=0}let k=three?4/(4-zz):1;return [w/2+xx*sc*k,h/2+yy*sc*k,zz,k]});m.edges.forEach(([u,v])=>line(g,points[u][0],points[u][1],points[v][0],points[v][1],dark?'#70b4c9': '#7794aa',dark?2:2.2));points.map((p,i)=>[p,i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([p,i])=>{let r=Math.max(8,Math.min(19,14*p[3]));dot(g,p[0],p[1],r,m.colors?.[i]||(dark?'#97e3d4':'#167d80'),dark?'#d8ffff':'white');label(g,m.labels?.[i]??i+1,p[0],p[1],dark?'#11253b':'#fff',Math.max(10,Math.min(13,r*.85)))})}
+function cube(){let nodes=seq(8).map(i=>[(i&1)? .72:-.72,(i&2)? .72:-.72,(i&4)? .72:-.72]),edges=[];for(let i=0;i<8;i++)for(let b=0;b<3;b++)if(!(i&(1<<b)))edges.push([i,i|(1<<b)]);return {nodes,edges,labels:seq(8).map(i=>i.toString(2).padStart(3,'0')),flat:seq(8).map(i=>[((i&1)? .66:-.66)+((i&4)? .28:-.28),((i&2)? .66:-.66)+((i&4)? -.28:.28)])}}
+const rows2=[[true,true],[true,false],[false,true],[false,false]], imp=(p,q)=>!p||q;
+labs[0]=()=>{const ops=[['p ∧ q',(p,q)=>p&&q],['p ∨ q',(p,q)=>p||q],['p ⊕ q',(p,q)=>p!==q],['p → q',imp],['p ↔ q',(p,q)=>p===q],['¬q → ¬p',(p,q)=>imp(!q,!p)],['q → p',(p,q)=>imp(q,p)],['p ∨ ¬p',p=>true],['p ∧ ¬p',p=>false],['(p ∨ q) → (p ⊕ q)',(p,q)=>imp(p||q,p!==q)],['¬(p ∧ q)',(p,q)=>!(p&&q)],['¬p ∨ ¬q',(p,q)=>!p||!q]];select('a','Expression A',ops.map(x=>x[0]),draw).value=3;select('b','Expression B',ops.map(x=>x[0]),draw).value=5;select('r','Input row',['T, T','T, F','F, T','F, F'],draw);function draw(){let A=ops[v('a')],B=ops[v('b')],r=rows2[v('r')],x=rows2.map(([p,q])=>[p,q,A[1](p,q),B[1](p,q)]);vis(table(['p','q',A[0],B[0]],x)+`<div style="padding:18px;text-align:center;font-size:20px">${r[0]?'T':'F'} &nbsp; ${r[1]?'T':'F'} &nbsp; → &nbsp; <b>${A[1](...r)?'TRUE':'FALSE'}</b></div>`);let n=x.filter(r=>r[2]).length;out(`<strong>${n===4?'Tautology':n===0?'Contradiction':'Contingency'}</strong> · ${n}/4 true rows. A and B are ${x.every(r=>r[2]===r[3])?'equivalent':'not equivalent'}.`)}draw()};
+labs[1]=()=>{range('n','Universe 1…n',1,18,8,draw);range('k','Threshold / divisor',1,18,4,draw);select('p','Predicate',['x ≤ k','x ≥ k','k divides x','x is prime'],draw);const c=canvas();function draw(){let n=v('n'),k=v('k'),p=v('p'),a=seq(n).map(i=>i+1),ok=x=>p===0?x<=k:p===1?x>=k:p===2?x%k===0:x>=2&&!seq(Math.floor(Math.sqrt(x))-1).some(j=>x%(j+2)===0),yes=a.filter(ok),no=a.filter(x=>!ok(x));let {g,w,h}=ctx(c),cols=Math.max(1,Math.min(6,Math.floor(w/50))),cw=w/(cols+1);a.forEach((x,i)=>{let X=cw*(i%cols+1),Y=35+Math.floor(i/cols)*Math.min(68,(h-95)/Math.max(1,Math.ceil(n/cols)-1));dot(g,X,Y,21,ok(x)?'#087e78':'#ad4651');label(g,x,X,Y,'white',16)});label(g,'Green = witness · Red = counterexample',w/2,h-22,'#516478',12);out(`<strong>∀x P(x): ${no.length?'false':'true'} · ∃x P(x): ${yes.length?'true':'false'}</strong><br>Witnesses: ${yes.join(', ')||'none'}; counterexamples: ${no.join(', ')||'none'}.`)}draw()};
+labs[2]=()=>{select('rule','Inference rule',['Modus ponens','Modus tollens','Affirming consequent','Denying antecedent'],draw);range('n','Induction example n',1,12,5,draw);function draw(){let rules=[['p','p → q','q',(p,q)=>p,imp,(p,q)=>q],['¬q','p → q','¬p',(p,q)=>!q,imp,p=>!p],['q','p → q','p',(p,q)=>q,imp,p=>p],['¬p','p → q','¬q',p=>!p,imp,(p,q)=>!q]],r=rules[v('rule')],a=rows2.map(([p,q])=>[p,q,r[3](p,q),r[4](p,q),r[5](p,q)]),bad=a.filter(x=>x[2]&&x[3]&&!x[4]),n=v('n');vis(table(['p','q',...r.slice(0,3)],a)+`<div style="padding:15px"><b>Triangular sum: 1 + … + ${n}</b><div style="line-height:1.2;color:#087e78;letter-spacing:2px;margin-top:10px">${seq(n).map(i=>'●'.repeat(i+1)).join('<br>')}</div></div>`);out(`<strong>${bad.length?'Invalid argument':'Valid argument'}</strong> · ${bad.length} countermodel(s). Sum = ${n*(n+1)/2}; adding ${n+1} gives ${(n+1)*(n+2)/2}.`)}draw()};
+labs[3]=()=>{let A=new Set([1,2,3,4]),B=new Set([3,4,5,6]);select('op','Operation',['Union A ∪ B','Intersection A ∩ B','Difference A \\ B','Complement U \\ A','Symmetric difference'],draw);const c=canvas();let box=document.createElement('div');box.style.padding='12px';$('visual').append(box);function buttons(S,name){return `<p class="small"><b>${name}:</b></p><div class="chips">${seq(8).map(i=>`<button data-s="${name}" data-x="${i+1}" class="${S.has(i+1)?'active':''}" aria-pressed="${S.has(i+1)}">${i+1}</button>`).join('')}</div>`}function draw(){let op=v('op'),pred=x=>[A.has(x)||B.has(x),A.has(x)&&B.has(x),A.has(x)&&!B.has(x),!A.has(x),A.has(x)!==B.has(x)][op],u=seq(8).map(i=>i+1),parts=[u.filter(x=>A.has(x)&&!B.has(x)),u.filter(x=>A.has(x)&&B.has(x)),u.filter(x=>!A.has(x)&&B.has(x)),u.filter(x=>!A.has(x)&&!B.has(x))],{g,w,h}=ctx(c),r=Math.min(w*.23,h*.30),x=w/2,y=h*.44;g.strokeStyle='#aabfca';g.strokeRect(12,12,w-24,h-24);dot(g,x-r*.55,y,r,'rgba(32,143,184,.20)','#167ca8');dot(g,x+r*.55,y,r,'rgba(31,166,129,.20)','#087e78');label(g,'A',x-r,y-r-14);label(g,'B',x+r,y-r-14);parts.forEach((p,j)=>p.forEach((a,i)=>{let X=[x-r*.98,x,x+r*.98,w/2][j],Y=j===3?h-38:y+(i-(p.length-1)/2)*23;if(j===3)X+=(i-(p.length-1)/2)*29;else if(p.length>5){X+=(i%2-.5)*22;Y=y+(Math.floor(i/2)-(Math.ceil(p.length/2)-1)/2)*22;}dot(g,X,Y,10,pred(a)?'#087e78':'#aebdc8');label(g,a,X,Y,pred(a)?'white':'#15263b',11)}));box.innerHTML=buttons(A,'A')+buttons(B,'B');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{let s=b.dataset.s==='A'?A:B,x=+b.dataset.x;s.has(x)?s.delete(x):s.add(x);draw()});out(`<strong>Result = {${u.filter(pred).join(', ')}}</strong> · |A|=${A.size}, |B|=${B.size}, |A∩B|=${parts[1].length}; |𝒫(A)|=${2**A.size}.`)}draw()};
+labs[4]=()=>{let n=4,R;const names=['1','2','3','4','5','6'];select('kind','Relation preset',['Divisibility','Equality','Same parity','Directed chain','Empty'],preset);range('n','Set size',2,6,4,preset);let c=canvas(),box=document.createElement('div');box.style.padding='10px';$('visual').append(box);function model(){let a=seq(n).map(i=>[.9*Math.cos(i*2*Math.PI/n),.9*Math.sin(i*2*Math.PI/n),.35*Math.sin(i*4*Math.PI/n)]);let edges=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j&&R[i][j])edges.push([i,j]);return{nodes:a,edges,labels:names.slice(0,n)}}function drawGraph(){let {g,w,h}=ctx(c),m=model(),r=Math.min(w,h)*.32,pts=m.nodes.map(p=>[w/2+p[0]*r,h/2+p[1]*r]);for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(R[i][j]){let [x,y]=pts[i],[X,Y]=pts[j];if(i===j){g.beginPath();g.arc(x,y-18,13,0,2*Math.PI);g.strokeStyle='#176d9a';g.stroke();continue}let a=Math.atan2(Y-y,X-x),ex=X-16*Math.cos(a),ey=Y-16*Math.sin(a);line(g,x+14*Math.cos(a),y+14*Math.sin(a),ex,ey,'#7896aa');line(g,ex,ey,ex-9*Math.cos(a-.45),ey-9*Math.sin(a-.45),'#176d9a');line(g,ex,ey,ex-9*Math.cos(a+.45),ey-9*Math.sin(a+.45),'#176d9a')}pts.forEach(([x,y],i)=>{dot(g,x,y,15,'#087e78');label(g,i+1,x,y,'white')})}function preset(){n=v('n');let k=v('kind');R=seq(n).map(i=>seq(n).map(j=>[ (j+1)%(i+1)===0,i===j,i%2===j%2,j===i+1,false][k]));draw()}function draw(){drawGraph();let ref=R.every((r,i)=>r[i]),sym=R.every((r,i)=>r.every((x,j)=>x===R[j][i])),anti=R.every((r,i)=>r.every((x,j)=>i===j||!x||!R[j][i])),trans=R.every((r,i)=>r.every((x,j)=>!x||R[j].every((y,k)=>!y||R[i][k])));box.innerHTML='<div class="small muted">Click any cell to toggle an ordered pair (row → column).</div><div class="tablewrap"><table class="matrix"><tr><th>R</th>'+seq(n).map(i=>`<th>${i+1}</th>`).join('')+'</tr>'+R.map((r,i)=>`<tr><th>${i+1}</th>${r.map((x,j)=>`<td><button class="${x?'active':''}" data-i="${i}" data-j="${j}" aria-label="Pair ${i+1}, ${j+1}" aria-pressed="${x}">${+x}</button></td>`).join('')}</tr>`).join('')+'</table></div>';box.querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.i,j=+b.dataset.j;R[i][j]=!R[i][j];draw()});out(`<strong>${ref&&sym&&trans?'Equivalence relation':'Not an equivalence'} · ${ref&&anti&&trans?'Partial order':'Not a partial order'}</strong><br>Reflexive ${ref?'✓':'✗'} · Symmetric ${sym?'✓':'✗'} · Antisymmetric ${anti?'✓':'✗'} · Transitive ${trans?'✓':'✗'}`);if(ref&&sym&&trans){let seen=new Set(),classes=[];for(let i=0;i<n;i++)if(!seen.has(i)){let a=seq(n).filter(j=>R[i][j]);a.forEach(j=>seen.add(j));classes.push('{'+a.map(j=>j+1).join(',')+'}')} $('result').innerHTML+='<br>Equivalence classes: '+classes.join(' ')}if(ref&&anti&&trans){let cover=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j&&R[i][j]&&!seq(n).some(k=>k!==i&&k!==j&&R[i][k]&&R[k][j]))cover.push(`${i+1}≺${j+1}`);$('result').innerHTML+='<br>Hasse cover pairs: '+(cover.join(', ')||'none')}}preset()};
+labs[5]=()=>{let map=[],n=4,m=4;range('n','Domain size',1,7,4,reset);range('m','Codomain size',1,7,4,reset);select('pattern','Mapping',['Cyclic / identity','Constant','Reverse cyclic'],reset);let c=canvas(),box=document.createElement('div');box.style.padding='12px';$('visual').append(box);function reset(){n=v('n');m=v('m');let p=v('pattern');map=seq(n).map(i=>p===0?i%m:p===1?0:m-1-i%m);draw()}function draw(){let {g,w,h}=ctx(c),Y=(i,N)=>35+(h-70)*(i+.5)/N,x=w*.23,X=w*.77;map.forEach((j,i)=>{let y=Y(i,n),z=Y(j,m),a=Math.atan2(z-y,X-x),ex=X-17*Math.cos(a),ey=z-17*Math.sin(a);line(g,x+15,y,ex,ey,'#7896aa');line(g,ex,ey,ex-10*Math.cos(a-.4),ey-10*Math.sin(a-.4),'#176d9a');line(g,ex,ey,ex-10*Math.cos(a+.4),ey-10*Math.sin(a+.4),'#176d9a')});seq(n).forEach(i=>{dot(g,x,Y(i,n),16,'#176d9a');label(g,'a'+(i+1),x,Y(i,n),'white')});seq(m).forEach(i=>{dot(g,X,Y(i,m),16,map.includes(i)?'#087e78':'#aebdc8');label(g,'b'+(i+1),X,Y(i,m),map.includes(i)?'white':'#15263b')});label(g,'Domain',x,18);label(g,'Codomain',X,18);box.innerHTML='<div class="chips">'+map.map((j,i)=>`<label class="small">a${i+1} → <select data-i="${i}">${seq(m).map(k=>`<option value="${k}" ${k===j?'selected':''}>b${k+1}</option>`).join('')}</select></label>`).join('')+'</div>';box.querySelectorAll('select').forEach(s=>s.onchange=()=>{map[+s.dataset.i]=+s.value;draw()});let k=new Set(map).size;out(`<strong>Injective: ${k===n?'yes':'no'} · Surjective: ${k===m?'yes':'no'} · Bijective: ${k===n&&k===m?'yes':'no'}</strong><br>Range size: ${k} of ${m}.`)}reset()};
+labs[6]=()=>{select('kind','Sequence',['Arithmetic','Geometric','Fibonacci'],draw);range('a','Initial a₀',0,5,1,draw);range('b','d / r / F₁',1,4,2,draw);range('n','Number of terms',2,12,8,draw);let c=canvas();function draw(){let k=v('kind'),a=v('a'),b=v('b'),n=v('n'),arr=[]; $('a').disabled=$('b').disabled=k===2;if(k===2){a=0;b=1;$('a').value=0;$('b').value=1;$('av').textContent=0;$('bv').textContent=1}else{$('av').textContent=a;$('bv').textContent=b};for(let i=0;i<n;i++)arr.push(k===0?a+i*b:k===1?a*b**i:i===0?a:i===1?b:arr[i-1]+arr[i-2]);let s=arr.map((_,i)=>sum(arr.slice(0,i+1)));chart(c,[{data:arr,color:'#176d9a'},{data:s,color:'#087e78'}]);out(`<strong>Blue: sequence · Teal: cumulative sum</strong><br>Terms: ${arr.join(', ')}<br>Sum = ${s.at(-1)}.`)}draw()};
+labs[7]=()=>{range('a','Integer a',1,120,84,reset);range('b','Integer b / modulus',2,100,30,reset);let c=canvas(),steps=[],idx=0;function reset(){let a=v('a'),b=v('b');steps=[];while(b){steps.push([a,b,Math.floor(a/b),a%b]);[a,b]=[b,a%b]}idx=0;draw()}function draw(){let [a,b,q,r]=steps[idx],{g,w,h}=ctx(c),scale=(w-36)/Math.max(a,b),y=h*.38;for(let j=0;j<q;j++){g.fillStyle=j%2?'#198f8a':'#176d9a';g.fillRect(18+j*b*scale,y,b*scale-1,48)}if(r){g.fillStyle='#e4a847';g.fillRect(18+q*b*scale,y,r*scale,48)}label(g,`${a} = ${q} × ${b} + ${r}`,w/2,35,'#15263b',18);label(g,'Blue/teal = full divisor blocks · Gold = remainder',w/2,y+80,'#516478',12);let gcd=steps.at(-1)[1],m=v('b'),inv=seq(m).find(i=>v('a')*i%m===1);out(`<strong>Step ${idx+1}/${steps.length}</strong> · gcd(${v('a')}, ${m})=${gcd}; residue=${v('a')%m}; modular inverse=${inv===undefined?'none':inv}.<br>${steps.slice(0,idx+1).map(t=>`${t[0]}=${t[2]}×${t[1]}+${t[3]}`).join(' · ')}`)}animate(()=>{if(idx>=steps.length-1)return false;idx++;draw();return idx<steps.length-1});btn('Reset',reset);reset()};
+labs[8]=()=>{range('n','Available items n',1,12,6,draw);range('r','Selected items r',0,12,3,draw);let c=canvas(),redraw=spatial(c,cube,true);function fact(n){let p=1;for(let i=2;i<=n;i++)p*=i;return p}function draw(){let n=v('n'),r=Math.min(n,v('r'));if(v('r')>n){$('r').value=n;$('rv').textContent=n}let P=fact(n)/fact(n-r),C=P/fact(r);redraw();out(`<strong>P(${n},${r})=${P.toLocaleString()} · C(${n},${r})=${C.toLocaleString()} · 2^${n}=${2**n}</strong><br>Cube: all eight binary strings of length 3 (fixed visual example); edges change one bit. Rotate to inspect the three independent choices.`)}draw()};
+labs[9]=()=>{range('n','Maximum n',4,128,32,draw);select('scale','Chart scale',['Logarithmic y','Linear y'],draw);range('amt','Coin amount',1,60,6,draw);select('coins','Denominations',['1, 5, 10, 25','1, 3, 4'],draw).value=1;let c=canvas();function draw(){let n=v('n'),a=seq(n).map(i=>i+1),coins=v('coins')?[1,3,4]:[1,5,10,25],amount=v('amt'),left=amount,g=[];for(let d of [...coins].reverse())while(left>=d){g.push(d);left-=d}let dp=[0],last=[0];for(let i=1;i<=amount;i++){let best=Infinity,pick=0;for(let d of coins)if(d<=i&&dp[i-d]+1<best){best=dp[i-d]+1;pick=d}dp.push(best);last.push(pick)}let opt=[];for(let i=amount;i>0;i-=last[i])opt.push(last[i]);chart(c,[{data:a.map(x=>1+Math.log2(x)),color:'#087e78'},{data:a,color:'#176d9a'},{data:a.map(x=>x*x),color:'#ad4651'}],v('scale')===0);out(`<strong>Growth: teal 1+log₂n · blue n · red n²</strong><br>Greedy: ${g.join(' + ')} (${g.length} coins). Optimal (dynamic programming): ${opt.join(' + ')} (${opt.length} coins). ${g.length===opt.length?'Greedy is optimal for this input.':'Greedy is not optimal for this input!'}`)}draw()};
+function parseArray(s){let a=s.split(',').map(x=>x.trim());return a.length>=1&&a.length<=20&&a.every(x=>/^\d{1,3}$/.test(x)&&+x<=100)?a.map(Number):null}
+function bars(c,a,active=[],found=-1){let {g,w,h}=ctx(c),step=(w-26)/a.length,max=Math.max(1,...a);a.forEach((x,i)=>{let H=(h-65)*x/max,X=13+i*step,Y=h-30-H;g.fillStyle=i===found?'#087e78':active.includes(i)?'#e6a63c':'#176d9a';g.fillRect(X+2,Y,Math.max(2,step-4),Math.max(2,H));label(g,x,X+step/2,Y-12,'#15263b',Math.min(13,step*.5));label(g,i,X+step/2,h-14,'#516478',Math.min(12,step*.5))})}
+labs[10]=()=>{textinput('arr','List (0–100, max 20)','2,5,8,12,16,23,38,56,72',reset);range('target','Target',0,100,23,reset);select('kind','Search',['Linear','Binary (sorted copy)'],reset);let c=canvas(),frames=[],idx=0;function reset(){let a=parseArray($('arr').value);idx=0;frames=[];if(!a){ctx(c);out('Enter 1–20 comma-separated integers between 0 and 100.');return}if(v('kind'))a.sort((x,y)=>x-y);let t=v('target'),lo=0,hi=a.length-1;frames.push({a,active:[],msg:'Ready',found:-1,count:0});while(lo<=hi){let i=v('kind')?Math.floor((lo+hi)/2):lo,found=a[i]===t;frames.push({a,active:[i],found:found?i:-1,msg:`Compare target ${t} with a[${i}]=${a[i]}${found?' — match!':''}`,count:frames.length});if(found)break;if(v('kind')&&t<a[i])hi=i-1;else lo=i+1}if(frames.at(-1).found<0)frames.push({a,active:[],found:-1,msg:'Not found',count:frames.length-1});draw()}function draw(){if(!frames.length)return false;let f=frames[idx];bars(c,f.a,f.active,f.found);out(`<strong>${f.msg}</strong> · Comparisons: ${f.count}${v('kind')?' · Binary search uses a sorted copy.':''}`)}animate(()=>{if(idx>=frames.length-1)return false;idx++;draw();return idx<frames.length-1});btn('Reset',reset);reset()};
+labs[11]=()=>{textinput('arr','List (0–100, max 20)','48,12,75,25,61,8,33,19',reset);select('kind','Sort',['Bubble (early stop)','Insertion (adjacent swaps)'],reset);select('preset','Input pattern',['Mixed','Sorted','Reverse sorted'],()=>{$('arr').value=['48,12,75,25,61,8,33,19','8,12,19,25,33,48,61,75','75,61,48,33,25,19,12,8'][v('preset')];reset()});let c=canvas(),frames=[],idx=0;function reset(){let a=parseArray($('arr').value);frames=[];idx=0;if(!a){ctx(c);out('Enter 1–20 integers between 0 and 100.');return}let cp=0,sw=0;function add(active,msg){frames.push({a:[...a],active,msg,cp,sw})}function compare(i,j){cp++;add([i,j],`Compare ${a[i]} and ${a[j]}`);if(a[i]>a[j]){[a[i],a[j]]=[a[j],a[i]];sw++;add([i,j],'Swap inverted pair');return true}return false}add([],'Ready');if(v('kind')){for(let i=1;i<a.length;i++)for(let j=i;j>0;j--)if(!compare(j-1,j))break}else{for(let end=a.length-1;end>0;end--){let change=false;for(let i=0;i<end;i++)if(compare(i,i+1))change=true;if(!change)break}}add([],'Sorted');draw()}function draw(){if(!frames.length)return false;let f=frames[idx];bars(c,f.a,f.active);out(`<strong>${f.msg}</strong> · Comparisons: ${f.cp} · Swaps: ${f.sw} · Frame ${idx+1}/${frames.length}`)}animate(()=>{if(idx>=frames.length-1)return false;idx++;draw();return idx<frames.length-1},350);btn('Reset',reset);reset()};
+labs[12]=()=>{let n=6,edges=[],order=[],idx=-1,drawSpace;range('n','Vertices',3,9,6,reset);select('type','Graph preset',['Cycle Cₙ','Path Pₙ','Complete Kₙ','Star','Bipartite (balanced)','Empty'],reset);select('method','Traversal',['Breadth-first','Depth-first'],()=>{resetTraversal();draw()});let c=canvas(),box=document.createElement('div');box.style.padding='12px';$('visual').append(box);function adj(i){return edges.filter(e=>e.includes(i)).map(([a,b])=>a===i?b:a).sort((a,b)=>a-b)}function resetTraversal(){let visited=new Set();order=[];function dfs(i){if(visited.has(i))return;visited.add(i);order.push(i);adj(i).forEach(dfs)}if(v('method'))dfs(0);else{let q=[0];visited.add(0);while(q.length){let i=q.shift();order.push(i);adj(i).forEach(j=>{if(!visited.has(j)){visited.add(j);q.push(j)}})}}idx=-1}function reset(){n=v('n');let k=v('type');edges=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if([j===i+1||(i===0&&j===n-1),j===i+1,true,i===0,i<Math.floor(n/2)&&j>=Math.floor(n/2),false][k])edges.push([i,j]);resetTraversal();draw()}function coloring(){let cols=[];for(let i=0;i<n;i++){let used=new Set(adj(i).filter(j=>j<i).map(j=>cols[j]));let k=0;while(used.has(k))k++;cols.push(k)}return cols}function model(){let colors=['#176d9a','#ad4651','#087e78','#8a5caa','#916021','#3e6c4a','#a33471','#465c90','#656d77'],col=coloring();return {nodes:seq(n).map(i=>[.91*Math.cos(2*Math.PI*i/n),.91*Math.sin(2*Math.PI*i/n),.53*Math.sin(i*2.4)]),edges,labels:seq(n).map(i=>String.fromCharCode(65+i)),colors:col.map((k,i)=>idx>=0?(order.slice(0,idx+1).includes(i)?'#087e78':'#788b9c'):colors[k])}}function ham(){let path=null,cycle=null;function find(a,mask){if(a.length===n){if(!path)path=[...a];if(adj(a.at(-1)).includes(a[0])&&n>=3&&!cycle)cycle=[...a,a[0]];return}for(let j of adj(a.at(-1)))if(!(mask&(1<<j))){find([...a,j],mask|(1<<j));if(cycle)return}}for(let i=0;i<n&&!cycle;i++)find([i],1<<i);return [path,cycle]}function draw(){if(!drawSpace)return;drawSpace();let deg=seq(n).map(i=>adj(i).length),odd=deg.filter(x=>x%2).length,non=deg.findIndex(x=>x>0),reachable=new Set();function visit(i){if(reachable.has(i))return;reachable.add(i);adj(i).forEach(visit)}if(non>=0)visit(non);let nonConnected=deg.every((d,i)=>!d||reachable.has(i)),connected=non>=0&&reachable.size===n,eu=nonConnected&&(odd===0||odd===2),[hp,hc]=ham(),name=i=>String.fromCharCode(65+i),fmt=a=>a?a.map(name).join(' → '):'none';box.innerHTML='<div class="small muted">Toggle an edge to test the graph. Node colors show greedy coloring until traversal starts.</div><div class="chips">'+seq(n).flatMap(i=>seq(n).filter(j=>j>i).map(j=>`<button data-i="${i}" data-j="${j}" class="${edges.some(e=>e[0]===i&&e[1]===j)?'active':''}" aria-label="Edge ${name(i)} ${name(j)}">${name(i)}–${name(j)}</button>`)).join('')+'</div>';box.querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.i,j=+b.dataset.j,k=edges.findIndex(e=>e[0]===i&&e[1]===j);if(k>=0)edges.splice(k,1);else edges.push([i,j]);resetTraversal();draw()});out(`<strong>Vertices ${n} · Edges ${edges.length} · Σ degree = ${sum(deg)} = 2×${edges.length}</strong><br>Degrees: ${deg.map((d,i)=>name(i)+':'+d).join(' · ')}<br>Connected: ${connected?'yes':'no'} · Greedy colors: ${1+Math.max(...coloring())} · Odd degrees: ${odd}<br>Euler ${edges.length===0?'trivial empty trail':eu?odd===0?'circuit exists':'open trail exists':'no trail'} (isolated vertices ignored).<br>Hamilton path: ${fmt(hp)} · Hamilton cycle: ${fmt(hc)}<br>Traversal from A: ${idx<0?'ready':fmt(order.slice(0,idx+1))}`)}drawSpace=spatial(c,model,true);animate(()=>{if(idx>=order.length-1)return false;idx++;draw();return idx<order.length-1});btn('Reset traversal',()=>{resetTraversal();draw()});reset()};
+labs[13]=()=>{let n=7,order=[],idx=-1,redraw;range('n','Number of nodes',1,15,7,reset);select('kind','Traversal',['Preorder','Inorder','Postorder','Level order'],reset);let c=canvas();function model(){let levels=Math.floor(Math.log2(n))+1,nodes=seq(n).map(i=>{let l=Math.floor(Math.log2(i+1)),k=i-(2**l-1),p=(k+.5)/2**l;return [(p-.5)*2.25,levels===1?0:-.95+l*1.9/(levels-1),l?(.5*Math.sin(k*2.3+l)):0]}),edges=seq(n).slice(1).map(i=>[Math.floor((i-1)/2),i]);return {nodes,edges,labels:seq(n).map(i=>i+1),colors:seq(n).map(i=>order[idx]===i?'#bf781f':order.slice(0,idx+1).includes(i)?'#087e78':'#176d9a')}}function reset(){n=v('n');let kind=v('kind');order=[];function rec(i){if(i>=n)return;if(kind===0)order.push(i);rec(2*i+1);if(kind===1)order.push(i);rec(2*i+2);if(kind===2)order.push(i)}if(kind===3)order=seq(n);else rec(0);idx=-1;draw()}function draw(){if(!redraw)return;redraw();out(`<strong>${n} vertices · ${n-1} edges · height ${Math.floor(Math.log2(n))} (edges)</strong><br>Leaves: ${Math.ceil(n/2)} · Visited: ${idx<0?'ready':order.slice(0,idx+1).map(i=>i+1).join(' → ')}${idx===order.length-1?' · Complete':''}<br>Gold = current node; teal = previously visited.`)}redraw=spatial(c,model,false);animate(()=>{if(idx>=order.length-1)return false;idx++;draw();return idx<order.length-1});btn('Reset',reset);reset()};
+// Tokenize and parse without evaluating JavaScript.
+function compileExpr(raw){
+ if(raw.length>200)throw Error('Limit each formula to 200 characters.')
+ const tokens=raw.match(/<->|->|[A-Za-z][A-Za-z0-9_]*|\S/g)||[],vars=new Set();
+ const ops={'!':'¬','~':'¬','&':'∧','|':'∨','^':'⊕','->':'→','<->':'↔'};
+ let i=0;
+ const peek=()=>Object.hasOwn(ops,tokens[i])?ops[tokens[i]]:tokens[i];
+ function parse(min=1){
+  let x=peek(),left;i++;
+  if(x==='¬'){let child=parse(6);left=r=>!child(r)}
+  else if(x==='('){left=parse();if(peek()!==')')throw Error('Missing closing parenthesis.');i++}
+  else if(x==='0'||x==='1')left=()=>x==='1';
+  else if(x&&/^[A-Za-z]/.test(x)){vars.add(x);left=r=>r[x]}
+  else throw Error('Expected a variable or opening parenthesis at token '+i+'.');
+  while(true){
+   let op=peek(),level=['','↔','→','∨','⊕','∧'].indexOf(op);
+   if(level<min)break;
+   i++;let right=parse(level+(op==='→'?0:1)),prev=left;
+   left=r=>{let a=prev(r),b=right(r);return [null,a===b,!a||b,a||b,a!==b,a&&b][level]}
+  }
+  return left
+ }
+ let f=parse();if(i<tokens.length)throw Error('Unexpected token '+(i+1)+'. Check the operator.')
+ return {f,vars}
+}
+labs[15]=()=>{
+ textinput('fa','Formula A','¬(p ∧ q)',draw);textinput('fb','Formula B','¬p ∨ ¬q',draw);
+ let last=$('fa');for(let el of [last,$('fb')])el.onfocus=()=>last=el;
+ control('symbols','Insert in selected formula','<div class="chips" id="symbols"></div>');
+ for(let sym of '¬∧⊕∨→↔()'){let b=document.createElement('button');b.textContent=sym;b.onclick=()=>{last.setRangeText(sym,last.selectionStart,last.selectionEnd,'end');last.focus();draw()};$('symbols').append(b)}
+ btn('Implication example',()=>{$('fa').value='p -> q -> r';$('fb').value='(p & q) -> r';draw()});
+ function draw(){
+ let help='<p class="hint">Use up to 8 variables, e.g. p, q or rain. Shortcuts include !, &amp;, ^, |, -&gt; and &lt;-&gt;. Constants are 1 and 0.</p>';
+ try{
+ let a=compileExpr($('fa').value),b=compileExpr($('fb').value),names=[...new Set([...a.vars,...b.vars])].sort();
+ if(names.length>8)throw Error('Use at most eight variables across both formulas.')
+ let rows=seq(2**names.length).map(n=>{let r=Object.fromEntries(names.map((x,j)=>[x,!(n&(1<<(names.length-j-1)))]));let A=a.f(r),B=b.f(r);return [...Object.values(r),A,B,A===B]});
+ let bad=rows.find(r=>!r.at(-1)),type=j=>rows.every(r=>r.at(j))?'tautology':rows.some(r=>r.at(j))?'contingency':'contradiction';
+ vis(help+table([...names,'A','B','A ↔ B'],rows));
+ out('<strong>'+(bad?'Not equivalent':'Equivalent')+'</strong> · '+rows.length+' rows · A is a '+type(-3)+' · B is a '+type(-2)+(bad?'<br>Counterexample  '+names.map((x,i)=>x+' = '+bad[i]).join(', ')+' → A = '+bad.at(-3)+', B = '+bad.at(-2):''))
+ }catch(e){vis(help);out(esc(e.message))}
+ }draw()
+}
+function route(n,E,s,t){
+ let q=[s],prev=Array(n).fill(-1);prev[s]=s;
+ for(let u of q)for(let j=0;j<n;j++)if(prev[j]<0&&E.has(key(u,j))){prev[j]=u;q.push(j)}
+ let path=[];if(prev[t]>=0){for(let j=t;j!==s;j=prev[j])path.unshift(j);path.unshift(s)}
+ return {path,q}
+}
+const key=(i,j)=>Math.min(i,j)+'-'+Math.max(i,j),letter=i=>'ABCDEFGHIJKL'[i];
+labs[16]=()=>{
+ let points,E,first=-1,drag=null;
+ select('from','Start',[],show);select('to','Destination',[],show);
+ function menus(){let start=v('from');for(let id of ['from','to'])$(id).innerHTML=points.map((_,i)=>'<option value="'+i+'">'+letter(i)+'</option>').join('');$('from').value=Math.min(start,points.length-1);$('to').value=points.length-1;first=-1;show()}
+ btn('+ Vertex',()=>{if(points.length>=12)return;let candidates=seq(40).map(i=>[54+i%8*73,40+Math.floor(i/8)*61]);let score=p=>Math.min(...points.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1])));points.push(candidates.sort((a,b)=>score(b)-score(a))[0]);menus()});
+ btn('Remove last',()=>{if(points.length<=2)return;points.pop();E=new Set([...E].filter(e=>+e.split('-')[1]<points.length));menus()});
+ btn('Clear edges',()=>{E.clear();first=-1;show()});btn('Reset',reset);
+ vis('<p class="hint">Drag to move. Tap two vertices to toggle their edge. Use the endpoint menus and button for keyboard editing.</p><svg id="network" viewBox="0 0 620 330" style="width:100%;touch-action:none" aria-label="Editable graph"></svg>');
+ btn('Toggle start–destination',()=>{if(v('from')!==v('to'))toggle(v('from'),v('to'))});
+ function reset(){points=[[68,165],[218,66],[214,254],[404,66],[409,254],[552,165]];E=new Set(['0-1','0-2','1-3','1-4','2-4','3-5','4-5']);$('from').value=0;menus()}
+ function toggle(a,b){let e=key(a,b);if(E.has(e))E.delete(e);else E.add(e);first=-1;show()}
+ let svg=$('network');
+ function xy(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return [p.x,p.y]}
+ svg.onpointerdown=e=>{let node=e.target.closest('[data-node]');if(!node)return;drag={i:+node.dataset.node,start:xy(e),moved:false};svg.setPointerCapture(e.pointerId)};
+ svg.onpointermove=e=>{if(!drag)return;let [x,y]=xy(e);if(Math.hypot(x-drag.start[0],y-drag.start[1])>5)drag.moved=true;if(drag.moved){let a=Math.max(24,Math.min(596,x)),b=Math.max(24,Math.min(306,y));if(points.every(([X,Y],j)=>j===drag.i||Math.hypot(a-X,b-Y)>45))points[drag.i]=[a,b];show()}};
+ svg.onpointercancel=()=>drag=null;
+ svg.onpointerup=()=>{if(!drag)return;let {i,moved}=drag;drag=null;if(!moved){if(first>=0&&first!==i)toggle(first,i);else first=first===i?-1:i;show()}};
+ function show(){
+ let {path,q}=route(points.length,E,v('from'),v('to')),hot=new Set(path.slice(1).map((x,i)=>key(x,path[i])));
+ svg.innerHTML=[...E].map(e=>{let [a,b]=e.split('-');return '<path d="M'+points[a]+'L'+points[b]+'" stroke="'+(hot.has(e)?'#006e65':'#a0aec5')+'" stroke-width="'+(hot.has(e)?6:3)+'"/>'}).join('')+points.map((p,i)=>'<g data-node="'+i+'" transform="translate('+p+')" style="cursor:grab"><circle r="21" fill="'+(i===first?'#b75218':path.includes(i)?'#087970':'#344aca')+'"/><text fill="white" font-size="18" text-anchor="middle" y="6">'+letter(i)+'</text></g>').join('');
+ out('<strong>'+(path.length?path.map(letter).join(' → ')+' · '+(path.length-1)+(path.length===2?' hop':' hops'):'No path')+'</strong> · '+E.size+' edges · BFS order '+q.map(letter).join(', ')+(first<0?'':' · Selected '+letter(first))+'<br>Links  '+([...E].sort().map(e=>e.split('-').map(letter).join('–')).join(', ')||'none'))
+ }reset()
+}
+function planCourses(raw,R){
+ let lines=raw.trim().split(/\n/).filter(s=>s.trim());
+ if(!raw.trim()||lines.length>10)throw Error('Enter 1–10 courses.');
+ let seen=new Set(),courses=lines.map((line,i)=>{
+ let [title,rest,more]=line.split(':');title=title.trim();
+ if(!title||rest===undefined||more!==undefined||title.length>48)throw Error('Check course '+(i+1)+'. Use Course name followed by a colon and optional codes.');
+ if(seen.has(title.toLowerCase()))throw Error('Course names must be distinct.');seen.add(title.toLowerCase());
+ return {title,codes:new Set(rest.toUpperCase().split(/[\s,]+/).filter(Boolean))}
+ });
+ let n=courses.length,edges=[],adj=courses.map(()=>new Set());
+ courses.forEach((a,i)=>courses.slice(0,i).forEach((b,j)=>{let shared=[...a.codes].filter(x=>b.codes.has(x));if(shared.length){edges.push([j,i,shared.length]);adj[i].add(j);adj[j].add(i)}}));
+ let order=seq(n).sort((a,b)=>adj[b].size-adj[a].size),groups=[],attempts=0;
+ function solve(i,k){
+ if(i===n)return true;
+ let u=order[i];
+ for(let group of groups){attempts++;if(group.length>=R||group.some(j=>adj[u].has(j)))continue;group.push(u);if(solve(i+1,k))return true;group.pop()}
+ if(groups.length<k){attempts++;groups.push([u]);if(solve(i+1,k))return true;groups.pop()}
+ return false
+ }
+ for(let k=Math.ceil(n/R);k<=n;k++)if(solve(0,k))break;
+ return {courses,groups,edges,attempts}
+}
+labs[17]=()=>{
+ const sample='Discrete Structures: S01 S02\nCalculus: S03 S04\nProgramming: S01 S05\nEnglish: S03 S06\nPhysics: S02 S05\nStatistics: S04 S06';
+ control('roster','One course per line · use anonymous student codes only','<textarea spellcheck="false" id="roster" rows="7" maxlength="4000"></textarea>');
+ $('roster').value=sample;$('roster').oninput=draw;
+ range('rooms','Rooms',1,10,3,draw);range('budget','Slots available',1,10,2,draw);
+ btn('Load sample',()=>{$('roster').value=sample;draw()});
+ function draw(){try{
+ let R=v('rooms'),{courses,groups,edges,attempts}=planCourses($('roster').value,R),name=i=>courses[i].title;
+ vis(table(['Time',...seq(R).map(i=>'Room '+(i+1))],groups.map((g,j)=>['Slot '+(j+1),...seq(R).map(i=>g[i]===undefined?'—':name(g[i]))]))+'<p class="hint">Conflicts · numbers count shared codes</p><div class="hint">'+(edges.map(([a,b,c])=>esc(name(a))+' ↔ '+esc(name(b))+' ('+c+')').join('<br>')||'No shared codes')+'</div>');
+ out('<strong>Minimum '+groups.length+' · '+(groups.length<=v('budget')?'Feasible':'Increase the budget by '+(groups.length-v('budget')))+'</strong> · Capacity lower bound '+Math.ceil(courses.length/R)+' · '+edges.length+' conflicts · '+attempts+' placement attempts')
+ }catch(e){vis('<p class="hint">Example<br>Calculus: S01 S05<br>Programming: S05 S07</p>');out(esc(e.message))}}
+ draw()
+}
+function raceTrace(input,insert){
+ let a=input.slice(),swaps=0,frames=[{a:a.slice(),swaps,active:[]}];
+ function compare(j){
+ let swap=a[j]>a[j+1];if(swap){[a[j],a[j+1]]=[a[j+1],a[j]];swaps++}
+ frames.push({a:a.slice(),swaps,active:[j,j+1],swap});return swap
+ }
+ if(insert){for(let i=1;i<a.length;i++)for(let j=i-1;j>=0;j--)if(!compare(j))break}
+ else for(let end=a.length-1;end>0;end--){let change=false;for(let i=0;i<end;i++)if(compare(i))change=true;if(!change)break}
+ return frames
+}
+labs[18]=()=>{
+ let frames,tick=0,timer;
+ textinput('series','2–20 integers · 0 to 100','2,3,4,5,6,7,8,1',reset);
+ range('speed','Ticks per second',1,15,4,()=>{if(timer)play()});
+ function pause(){clearInterval(timer);timer=null}
+ function step(){if(!frames)return;tick=Math.min(tick+1,end());draw();if(tick>=end())pause()}
+ function play(){pause();if(!frames)return;if(tick===end())tick=0;draw();timer=setInterval(step,1000/v('speed'))}
+ function end(){return Math.max(...frames.map(a=>a.length))-1}
+ btn('▶ Race',play).className='primary';btn('Pause',pause);btn('Step',()=>{pause();step()});btn('Finish',()=>{pause();if(frames){tick=end();draw()}});btn('Reset',reset);btn('Shuffle',()=>{$('series').value=seq(10).map(()=>Math.floor(Math.random()*100)).join(',');reset()});
+ function reset(){pause();let a=parseArray($('series').value);tick=0;frames=null;if(!a||a.length<2){vis('');out('Use 2–20 comma-separated integers from 0 through 100.');return}frames=[raceTrace(a,false),raceTrace(a,true)];draw()}
+ function draw(){
+ let names=['Bubble sort','Insertion sort'],totals=frames.map(f=>f.length-1);
+ vis(frames.map((list,j)=>{let i=Math.min(tick,totals[j]),f=list[i];return '<div class="lane"><b>'+names[j]+'</b> · '+i+' comparisons · '+f.swaps+' swaps · '+(i===totals[j]?'Finished':!i?'Ready':f.swap?'Swapped':'Kept order')+'<div class="columns">'+f.a.map((n,k)=>'<span style="height:'+Math.max(4,85*n/Math.max(1,...f.a))+'%;background:'+(f.active.includes(k)?'#c65921':j?'#087c76':'#4458cc')+'"><b>'+n+'</b></span>').join('')+'</div></div>'}).join(''));
+ out('<strong>Tick '+tick+'</strong> · '+(tick!==end()?'Orange marks the compared pair after each operation.':totals[0]===totals[1]?'Tie on comparisons.':names[+(totals[1]<totals[0])]+' wins by '+Math.abs(totals[0]-totals[1])+' comparisons.'))
+ }cleanup=pause;reset()
+}
+// Convex solids. Supporting planes through triples yield distinct polygon faces.
+function solid(kind){
+ let nodes=[],phi=(1+Math.sqrt(5))/2;
+ for(let i of [-1,1])for(let j of [-1,1]){
+ if(kind===0)nodes.push([0,i,j*phi],[i,j*phi,0],[j*phi,0,i]);
+ if(kind===1)nodes.push([i,j,1],[i,j,-1]);
+ if(kind===3)nodes.push([i,j,i*j])
+ }
+ if(kind===2)for(let i of [-1,1])nodes.push([i,0,0],[0,i,0],[0,0,i]);
+ let sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],prod=(a,b)=>sum(a.map((x,i)=>x*b[i])),faces=new Map(),edges=[];
+ let d=Math.min(...nodes.slice(1).map(p=>Math.hypot(...sub(p,nodes[0]))));
+ nodes.forEach((p,i)=>{for(let j=0;j<i;j++){
+ if(Math.abs(Math.hypot(...sub(p,nodes[j]))-d)<1e-6)edges.push([i,j]);
+ for(let k=0;k<j;k++){
+ let normal=cross(sub(nodes[j],p),sub(nodes[k],p)),side=nodes.map(x=>prod(normal,sub(x,p)));
+ if(Math.min(...side)<-1e-6&&Math.max(...side)>1e-6)continue;
+ let face=seq(nodes.length).filter(a=>Math.abs(side[a])<1e-6),id=face.join();
+ let center=p.map((_,h)=>sum(face.map(a=>nodes[a][h]))/face.length),u=sub(p,center),w=cross(normal,u);
+ let angle=a=>Math.atan2(prod(w,sub(nodes[a],center)),prod(u,sub(nodes[a],center)));
+ faces.set(id,face.sort((a,b)=>angle(a)-angle(b)))
+ }}});
+ return {nodes:nodes.map(p=>p.map(x=>x/Math.hypot(...p))),edges,faces:[...faces.values()]}
+}
+function orbit(c,home=false){
+ let a=.55,b=.32,drag=null,raf,model=solid(0),last=0,spin=heroSpin,zoom=1,mode=0;
+ function draw(){
+ let {g,w,h}=ctx(c),scale=Math.min(w,h)*.40*zoom;
+ let points=model.nodes.map(([x,y,z])=>{let X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a),Y=y*Math.cos(b)-Z*Math.sin(b),D=y*Math.sin(b)+Z*Math.cos(b),k=4/(4-D);return [w/2+X*scale*k,h/2+Y*scale*k,D]});
+ let depth=f=>sum(f.map(i=>points[i][2]))/f.length;
+ for(let f of model.faces.slice().sort((p,q)=>depth(p)-depth(q))){
+ g.beginPath();for(let i of f)g.lineTo(points[i][0],points[i][1]);g.closePath();
+ let t=depth(f);g.fillStyle=mode===1?'transparent':home?'rgba(88,139,255,'+(.23+t*.17)+')':'rgba(65,99,220,'+(mode===2?.96:.25+t*.19)+')';
+ g.fill();g.strokeStyle=home?'#b1e6ffbc':mode===2?'white':'#2547ac99';g.lineWidth=1.6;g.stroke()
+ }
+ if(mode!==2)points.forEach(([x,y,z],i)=>{dot(g,x,y,home?4+z*1.5:10,home?'#acffe7':'#132f76');if(!home)label(g,i+1,x,y,'white',10)})
+ }
+ function loop(t){if(spin&&!drag&&t-last>30&&c.getBoundingClientRect().bottom>0&&c.getBoundingClientRect().top<innerHeight){a+=.009;last=t;draw()}raf=requestAnimationFrame(loop)}
+ c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!drag)return;a+=(e.clientX-drag[0])*.012;b+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw()};
+ c.onpointerup=c.onpointercancel=()=>drag=null;
+ let ro=new ResizeObserver(draw);ro.observe(c);loop(0);
+ function toggle(){spin=!spin;this.textContent=spin?'Pause rotation':'Rotate'}
+ if(home){$('spin').onclick=toggle;$('spin').textContent=spin?'Pause rotation':'Rotate'}
+ else{
+ select('shape','Solid',['Icosahedron','Cube','Octahedron','Tetrahedron'],change);
+ select('style3','Surface',['Translucent','Wireframe','Opaque'],change);
+ range('zoom','Scale %',55,115,100,change);btn(spin?'Pause rotation':'Rotate',toggle);btn('Turn 30°',()=>{a+=Math.PI/6;draw()});
+ function change(){model=solid(v('shape'));zoom=v('zoom')/100;mode=v('style3');draw();let V=model.nodes.length,E=model.edges.length,F=model.faces.length;out('<strong>'+V+' vertices − '+E+' edges + '+F+' faces = '+(V-E+F)+'</strong><br>Drag the model to rotate. Faces are computed from supporting planes through vertices. Each edge joins nearest neighbors on these regular solids.')}
+ change()
+ }
+ return ()=>{ro.disconnect();cancelAnimationFrame(raf)}
+}
+labs[19]=()=>{let c=canvas();c.classList.add('spatial');cleanup=orbit(c)}
+
+let presenting=false,stopHero=null;
+const tour=[15,16,18,19,14,17,2];
+function filterLabs(){let q=$('filter').value.trim().toLowerCase();document.querySelectorAll('#nav button').forEach((b,i)=>b.hidden=!topics[i][0].toLowerCase().includes(q))}
+let pageTimer=null;
+function animatePage(el){
+ el.classList.remove('page-enter');
+ void el.offsetWidth;
+ el.classList.add('page-enter');
+}
+function showTopics(){
+ clearTimeout(pageTimer);
+ $('dashboard').hidden=true;
+ $('workspace').hidden=true;
+ $('topicsPage').hidden=false;
+ $('download').hidden=true;
+ if(stopHero){stopHero();stopHero=null}
+ animatePage($('topicsPage'));
+ window.scrollTo(0,0);
+}
+function home(){
+ clearTimeout(pageTimer);
+ if(presenting)present();
+ $('dashboard').hidden=false;
+ $('topicsPage').hidden=true;
+ $('workspace').hidden=true;
+ $('download').hidden=true;
+ if(!stopHero)stopHero=orbit($('heroCanvas'),true);
+ $('filter').value='';filterLabs();animatePage($('dashboard'));window.scrollTo(0,0)
+}
+function guide(){if($('workspace').hidden){showTopics()}setTimeout(()=>$('course').scrollIntoView({behavior:'smooth'}),80)}
+function present(){
+ presenting=!presenting;document.body.classList.toggle('stage',presenting);$('tour').hidden=!presenting;
+ if(presenting)openTopic(tour[0]);else{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});window.scrollTo(0,0)}
+}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>alert('Use the browser fullscreen shortcut.'));else alert('Use the browser fullscreen shortcut.')}
+function move(d){let j=tour.indexOf(current);openTopic(tour[(j+d+tour.length)%tour.length])}
+document.addEventListener('keydown',e=>{
+ if(!presenting||e.target.closest('textarea,input,select')||e.altKey||e.ctrlKey)return;
+ if(e.key==='Escape'&&!document.fullscreenElement)present();
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
+});
+function proof(i){
+ const steps=notes[i][1].split(/(?<=\.)\s+/);
+ let pos=0,timer=null,old=cleanup;
+ function pause(){clearInterval(timer);timer=null;$('autoProof').textContent='▶ Play proof'}
+ function render(){
+ $('stepnum').textContent='STEP '+(pos+1)+' / '+steps.length;
+ $('stepbar').style.width=(pos+1)/steps.length*100+'%';
+ $('stepbody').replaceChildren();
+ let p=document.createElement('div');p.className='reveal';p.textContent=steps[pos];$('stepbody').append(p);
+ $('prevProof').disabled=pos===0;$('nextProof').disabled=pos===steps.length-1;
+ if(pos===steps.length-1)pause()
+ }
+ $('prevProof').onclick=()=>{pause();pos--;render()};
+ $('nextProof').onclick=()=>{pause();pos++;render()};
+ $('autoProof').onclick=()=>{if(timer){pause();return}if(pos===steps.length-1)pos=0;render();$('autoProof').textContent='Pause';timer=setInterval(()=>{if(pos<steps.length-1)pos++;render()},4800)};
+ cleanup=()=>{pause();old()};render()
+}
+function report(){
+ const t=topics[current],view=$('visual').cloneNode(true),params=[];
+ $('lesson').querySelectorAll('.lab input,.lab select,.lab textarea').forEach(el=>{
+ let title=el.closest('.control')?.querySelector('label')?.textContent||el.closest('label')?.firstChild?.textContent||el.id;
+ let value=el.tagName==='SELECT'?el.selectedOptions[0]?.textContent:el.value;
+ if(el.id==='roster')value='Student codes omitted. See conflicts below.';
+ if(el.type!=='range')params.push(esc(title)+' = '+esc(value));else params.push(esc(title))
+ });
+ view.querySelectorAll('canvas').forEach((c,i)=>{let img=document.createElement('img');img.src=$('visual').querySelectorAll('canvas')[i].toDataURL();c.replaceWith(img)});
+ view.querySelectorAll('select').forEach((s,i)=>s.replaceWith(document.createTextNode($('visual').querySelectorAll('select')[i].selectedOptions[0].textContent)));
+ view.querySelectorAll('button').forEach(b=>{b.disabled=true});
+ const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080914"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><title>'+esc(t[0])+' • GE 105</title><style>'+document.querySelector('style').textContent+'body{padding:20px;background:white;max-width:1000px;margin:auto}img{display:block;max-width:100%;max-height:450px;margin:auto}.tablewrap,.visual,.lane{max-height:none;overflow:visible}button{cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere}svg{max-height:400px}@media print{*{print-color-adjust:exact}button{opacity:1!important}tr{break-inside:avoid}td,th{padding:3px;font-size:10px}.plan{display:block}}</style><body><div class="kicker">CASPAM · GE 105 / Experiment report</div><h1>'+esc(t[0])+'</h1><p>'+esc(new Date().toLocaleString())+'</p><p>'+esc(t[1])+'</p><b>'+esc(t[2])+'</b><h3>Inputs</h3><pre>'+params.join('\n')+'</pre><div class="result">'+$('result').innerHTML+'</div><h3>Snapshot</h3>'+view.outerHTML+'<h3>Reference example</h3><p>'+esc(notes[current][0])+'</p><h3>Reasoning</h3><p>'+esc(notes[current][1])+'</p><h3>Further experiment</h3><p>'+esc(t[6])+'</p></body></html>';
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.download='GE105-'+(current+1)+'-'+Date.now()+'.html';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+$('cards').innerHTML=[['¬p','Test a logical identity','#e9edff','#384bd8'],['◉','Find a shortest route','#d5f6ed','#007966'],['▦','Resolve exam conflicts','#fff0db','#a25402'],['⇄','Compare two sorts','#f3e7ff','#713ac0'],['◇','Rotate four solids','#d8efff','#165d9d']].map(([icon,sub,bg,ink],j)=>'<button onclick="openTopic('+(15+j)+')"><i style="background:'+bg+';color:'+ink+'">'+icon+'</i><em>↗︎</em><b>'+topics[15+j][0]+'</b><small>'+sub+'</small></button>').join('');
+$('topicCards').innerHTML=topics.map((t,i)=>'<button class="topic-card" onclick="openTopic('+i+')"><span class="topic-number">'+String(i+1).padStart(2,'0')+'</span><span class="topic-card-arrow">↗</span><b>'+esc(t[0])+'</b><small>'+esc(t[1])+'</small><span class="topic-open">OPEN TOPIC</span></button>').join('');
+home();
+pageTimer=setTimeout(showTopics,3000);
+
+</script></body></html>
